@@ -1,4 +1,4 @@
-const CACHE = "downlink-v4.10";
+const CACHE = "downlink-v4.11";
 
 const APP_ASSETS = [
   "./",
