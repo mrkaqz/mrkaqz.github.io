@@ -19339,4 +19339,458 @@
     </CommandList>
   </Tool>
 
+  <Tool>
+        <Name>PowerDrive Xceed CPU 40</Name>
+        <SlaveAddress>142</SlaveAddress>
+        <CommandList>
+            <Mode>0</Mode>
+            <ModeDescription>High Definition Steering</ModeDescription>
+            <Commands>
+                <Precursor>1</Precursor>
+                <Command><Id>0</Id><Description>Absolute Tool Face: 0 degrees</Description></Command>
+                <Command><Id>1</Id><Description>Absolute Tool Face: 12 degrees</Description></Command> 
+                <Command><Id>2</Id><Description>Absolute Tool Face: 24 degrees</Description></Command>
+                <Command><Id>3</Id><Description>Absolute Tool Face: 36 degrees</Description></Command>
+                <Command><Id>4</Id><Description>Absolute Tool Face: 48 degrees</Description></Command>
+                <Command><Id>5</Id><Description>Absolute Tool Face: 60 degrees</Description></Command>
+                <Command><Id>6</Id><Description>Absolute Tool Face: 72 degrees</Description></Command>
+                <Command><Id>7</Id><Description>Absolute Tool Face: 84 degrees</Description></Command>
+                <Command><Id>8</Id><Description>Absolute Tool Face: 96 degrees</Description></Command>
+                <Command><Id>9</Id><Description>Absolute Tool Face: 108 degrees</Description></Command>
+                <Command><Id>10</Id><Description>Absolute Tool Face: 120 degrees</Description></Command>
+                <Command><Id>11</Id><Description>Absolute Tool Face: 132 degrees</Description></Command>
+                <Command><Id>12</Id><Description>Absolute Tool Face: 144 degrees</Description></Command>
+                <Command><Id>13</Id><Description>Absolute Tool Face: 156 degrees</Description></Command>
+                <Command><Id>14</Id><Description>Absolute Tool Face: 168 degrees</Description></Command>
+                <Command><Id>15</Id><Description>Absolute Tool Face: 180 degrees</Description></Command>
+                <Command><Id>16</Id><Description>Absolute Tool Face: 192 degrees</Description></Command>
+                <Command><Id>17</Id><Description>Absolute Tool Face: 204 degrees</Description></Command>
+                <Command><Id>18</Id><Description>Absolute Tool Face: 216 degrees</Description></Command>
+                <Command><Id>19</Id><Description>Absolute Tool Face: 228 degrees</Description></Command>
+                <Command><Id>20</Id><Description>Absolute Tool Face: 240 degrees</Description></Command>
+                <Command><Id>21</Id><Description>Absolute Tool Face: 252 degrees</Description></Command>
+                <Command><Id>22</Id><Description>Absolute Tool Face: 264 degrees</Description></Command>
+                <Command><Id>23</Id><Description>Absolute Tool Face: 276 degrees</Description></Command>
+                <Command><Id>24</Id><Description>Absolute Tool Face: 288 degrees</Description></Command>
+                <Command><Id>25</Id><Description>Absolute Tool Face: 300 degrees</Description></Command>
+                <Command><Id>26</Id><Description>Absolute Tool Face: 312 degrees</Description></Command>
+                <Command><Id>27</Id><Description>Absolute Tool Face: 324 degrees</Description></Command>
+                <Command><Id>28</Id><Description>Absolute Tool Face: 336 degrees</Description></Command>
+                <Command><Id>29</Id><Description>Absolute Tool Face: 348 degrees</Description></Command>
+                <Command><Id>30</Id><Description>Decrease Tool Face by 6 degrees</Description></Command>
+                <Command><Id>31</Id><Description>Increase Tool Face by 6 degrees</Description></Command>
+            </Commands>
+            <Commands>
+                <Precursor>2</Precursor>
+                <Command><Id>0</Id><Description>Steering Ratio: 0%</Description></Command>
+                <Command><Id>1</Id><Description>Steering Ratio: 10%</Description></Command>
+                <Command><Id>2</Id><Description>Steering Ratio: 20%</Description></Command>
+                <Command><Id>3</Id><Description>Steering Ratio: 30%</Description></Command>
+                <Command><Id>4</Id><Description>Steering Ratio: 40%</Description></Command>
+                <Command><Id>5</Id><Description>Steering Ratio: 50%</Description></Command>
+                <Command><Id>6</Id><Description>Steering Ratio: 60%</Description></Command>
+                <Command><Id>7</Id><Description>Steering Ratio: 70%</Description></Command>
+                <Command><Id>8</Id><Description>Steering Ratio: 80%</Description></Command>
+                <Command><Id>9</Id><Description>Steering Ratio: 90%</Description></Command>
+                <Command><Id>10</Id><Description>Steering Ratio: 100%</Description></Command>
+                <Command><Id>11</Id><Description>Reserved for Future Use</Description></Command>
+                <Command><Id>12</Id><Description>Reserved for Future Use</Description></Command>
+                <Command><Id>13</Id><Description>Reserved for Future Use</Description></Command>
+                <Command><Id>14</Id><Description>Toggle between Gyro and Magnetometer Drilling Mode</Description></Command>
+                <Command><Id>15</Id><Description>Toggle Toolface Rotation Direction</Description></Command>
+                <Command><Id>16</Id><Description>Steering Mode: 0 (Normal)</Description></Command>
+                <Command><Id>17</Id><Description>Steering Mode: 1 (2 minute HIA)</Description></Command>
+                <Command><Id>18</Id><Description>Steering Mode: 2 (High ROP)</Description></Command>
+                <Command><Id>19</Id><Description>Steering Mode: 1 (5 minute HIA)</Description></Command>
+                <Command><Id>20</Id><Description>Downlink Bit Period: 18 seconds</Description></Command>
+                <Command><Id>21</Id><Description>Downlink Bit Period: 36 seconds</Description></Command>
+                <Command><Id>22</Id><Description>Downlink Bit Period: 54 seconds</Description></Command>
+                <Command><Id>23</Id><Description>ROP Index: 1</Description></Command>
+                <Command><Id>24</Id><Description>ROP Index: 2</Description></Command>
+                <Command><Id>25</Id><Description>ROP Index: 3</Description></Command>
+                <Command><Id>26</Id><Description>ROP Index: 4</Description></Command>
+                <Command><Id>27</Id><Description>ROP Index: 5</Description></Command>
+                <Command><Id>28</Id><Description>ROP Index: 6</Description></Command>
+                <Command><Id>29</Id><Description>Angle X Source: 0</Description></Command>
+                <Command><Id>30</Id><Description>Angle X Source: 1</Description></Command>
+                <Command><Id>31</Id><Description>Angle X Source: 2</Description></Command>
+            </Commands>
+        </CommandList>
+        <CommandList>
+            <Mode>1</Mode>
+            <ModeDescription>Hold Inclination and Azimuth</ModeDescription>
+            <Commands>
+                <Precursor>1</Precursor>
+                <Command><Id>0</Id><Description>Decrease Inclination: 0.5 degrees</Description></Command>
+                <Command><Id>1</Id><Description>Decrease Inclination: 0.4 degrees</Description></Command> 
+                <Command><Id>2</Id><Description>Decrease Inclination: 0.3 degrees</Description></Command>
+                <Command><Id>3</Id><Description>Decrease Inclination: 0.2 degrees</Description></Command>
+                <Command><Id>4</Id><Description>Decrease Inclination: 0.1 degrees</Description></Command>
+                <Command><Id>5</Id><Description>Increase Inclination: 0.1 degrees</Description></Command>
+                <Command><Id>6</Id><Description>Increase Inclination: 0.2 degrees</Description></Command>
+                <Command><Id>7</Id><Description>Increase Inclination: 0.3 degrees</Description></Command>
+                <Command><Id>8</Id><Description>Increase Inclination: 0.4 degrees</Description></Command>
+                <Command><Id>9</Id><Description>Increase Inclination: 0.5 degrees</Description></Command>
+                <Command><Id>10</Id><Description>Decrease Azimuth: 3.0 degrees</Description></Command>
+                <Command><Id>11</Id><Description>Decrease Azimuth: 2.0 degrees</Description></Command>
+                <Command><Id>12</Id><Description>Decrease Azimuth: 1.0 degrees</Description></Command>
+                <Command><Id>13</Id><Description>Decrease Azimuth: 0.5 degrees</Description></Command>
+                <Command><Id>14</Id><Description>Increase Azimuth: 0.5 degrees</Description></Command>
+                <Command><Id>15</Id><Description>Increase Azimuth: 1.0 degrees</Description></Command>
+                <Command><Id>16</Id><Description>Increase Azimuth: 2.0 degrees</Description></Command>
+                <Command><Id>17</Id><Description>Increase Azimuth: 3.0 degrees</Description></Command>
+                <Command><Id>18</Id><Description>Remove HIA Steering Ratio Limit</Description></Command>
+                <Command><Id>19</Id><Description>Apply Steering Ratio limit of 10%</Description></Command>
+                <Command><Id>20</Id><Description>Apply Steering Ratio limit of 20%</Description></Command>
+                <Command><Id>21</Id><Description>Apply Steering Ratio limit of 30%</Description></Command>
+                <Command><Id>22</Id><Description>Apply Steering Ratio limit of 40%</Description></Command>
+                <Command><Id>23</Id><Description>Apply Steering Ratio limit of 50%</Description></Command>
+                <Command><Id>24</Id><Description>Apply Steering Ratio limit of 60%</Description></Command>
+                <Command><Id>25</Id><Description>Apply Steering Ratio limit of 70%</Description></Command>
+                <Command><Id>26</Id><Description>Apply Steering Ratio limit of 80%</Description></Command>
+                <Command><Id>27</Id><Description>Apply Steering Ratio limit of 90%</Description></Command>
+                <Command><Id>28</Id><Description>Decrease Inclination: 1.0 degrees</Description></Command>
+                <Command><Id>29</Id><Description>Increase Inclination: 1.0 degrees</Description></Command>
+                <Command><Id>30</Id><Description>(Reserved for future use)</Description></Command>
+                <Command><Id>31</Id><Description>(Reserved for future use)</Description></Command>
+            </Commands>
+            <Commands>
+                <Precursor>2</Precursor>
+                <Command><Id>0</Id><Description>Switch from HIT to HIA</Description></Command>
+                <Command><Id>1</Id><Description>Engage HIT:50% Right</Description></Command>
+                <Command><Id>2</Id><Description>Engage HIT:40% Right</Description></Command>
+                <Command><Id>3</Id><Description>Engage HIT:30% Right</Description></Command>
+                <Command><Id>4</Id><Description>Engage HIT:20% Right</Description></Command>
+                <Command><Id>5</Id><Description>Engage HIT:10% Right</Description></Command>
+                <Command><Id>6</Id><Description>Engage HIT:10% Left</Description></Command>
+                <Command><Id>7</Id><Description>Engage HIT:20% Left</Description></Command>
+                <Command><Id>8</Id><Description>Engage HIT:30% Left</Description></Command>
+                <Command><Id>9</Id><Description>Engage HIT:40% Left</Description></Command>
+                <Command><Id>10</Id><Description>Engage HIT:50% Left</Description></Command>
+                <Command><Id>11</Id><Description>Engage Pure Inclination Hold</Description></Command>
+                <Command><Id>12</Id><Description>Select Eastern Solution of Cont Azimuth</Description></Command>
+                <Command><Id>13</Id><Description>Select Western Solution of Cont Azimuth</Description></Command>
+                <Command><Id>14</Id><Description>Toggle between Gyro and Magnetometer Drilling Mode</Description></Command>
+                <Command><Id>15</Id><Description>Toggle Toolface Rotation Direction</Description></Command>
+                <Command><Id>16</Id><Description>Steering Mode: 0 (Normal)</Description></Command>
+                <Command><Id>17</Id><Description>Steering Mode: 1 (2 minute HIA)</Description></Command>
+                <Command><Id>18</Id><Description>Steering Mode: 2 (High ROP)</Description></Command>
+                <Command><Id>19</Id><Description>Steering Mode: 1 (5 minute HIA)</Description></Command>
+                <Command><Id>20</Id><Description>Downlink Bit Period: 18 seconds</Description></Command>
+                <Command><Id>21</Id><Description>Downlink Bit Period: 36 seconds</Description></Command>
+                <Command><Id>22</Id><Description>Downlink Bit Period: 54 seconds</Description></Command>
+                <Command><Id>23</Id><Description>1 Minute HIA (100% Steering Disabled)</Description></Command>
+                <Command><Id>24</Id><Description>1 Minute HIA (100% Steering Enabled)</Description></Command>
+                <Command><Id>25</Id><Description>2 Minute HIA (100% Steering Disabled)</Description></Command>
+                <Command><Id>26</Id><Description>2 Minute HIA (100% Steering Enabled)</Description></Command>
+                <Command><Id>27</Id><Description>5 Minute HIA </Description></Command>
+                <Command><Id>28</Id><Description>(Reserved for future use)</Description></Command>
+                <Command><Id>29</Id><Description>Angle X Source: 0</Description></Command>
+                <Command><Id>30</Id><Description>Angle X Source: 1</Description></Command>
+                <Command><Id>31</Id><Description>Angle X Source: 2</Description></Command>
+            </Commands>
+        </CommandList>
+    <CommandList>
+            <Mode>2</Mode>
+            <ModeDescription>High ROP Steering</ModeDescription>
+            <Commands>
+                <Precursor>1</Precursor>
+                <Command><Id>0</Id><Description>TF = 0 degrees, SR = 0%</Description></Command>
+                <Command><Id>1</Id><Description>TF = 0 degrees, SR = 20%</Description></Command>
+                <Command><Id>2</Id><Description>TF = 0 degrees, SR = 40%</Description></Command>
+                <Command><Id>3</Id><Description>TF = 0 degrees, SR = 60%</Description></Command>
+                <Command><Id>4</Id><Description>TF = 0 degrees, SR = 80%</Description></Command>
+                <Command><Id>5</Id><Description>TF = 0 degrees, SR = 100%</Description></Command>
+                <Command><Id>6</Id><Description>TF = 15 degrees, SR = 40%</Description></Command>
+                <Command><Id>7</Id><Description>TF = 15 degrees, SR = 100%</Description></Command>
+                <Command><Id>8</Id><Description>TF = 45 degrees, SR = 20%</Description></Command>
+                <Command><Id>9</Id><Description>TF = 45 degrees, SR = 40%</Description></Command>
+                <Command><Id>10</Id><Description>TF = 45 degrees, SR = 60%</Description></Command>
+                <Command><Id>11</Id><Description>TF = 45 degrees, SR = 80%</Description></Command>
+                <Command><Id>12</Id><Description>TF = 45 degrees, SR = 100%</Description></Command>
+                <Command><Id>13</Id><Description>TF = 90 degrees, SR = 20%</Description></Command>
+                <Command><Id>14</Id><Description>TF = 90 degrees, SR = 40%</Description></Command>
+                <Command><Id>15</Id><Description>TF = 90 degrees, SR = 80%</Description></Command>
+                <Command><Id>16</Id><Description>TF = 90 degrees, SR = 100%</Description></Command>
+                <Command><Id>17</Id><Description>TF = 135 degrees, SR = 20%</Description></Command>
+                <Command><Id>18</Id><Description>TF = 135 degrees, SR = 60%</Description></Command>
+                <Command><Id>19</Id><Description>TF = 135 degrees, SR = 100%</Description></Command>
+                <Command><Id>20</Id><Description>TF = 180 degrees, SR = 20%</Description></Command>
+                <Command><Id>21</Id><Description>TF = 180 degrees, SR = 40%</Description></Command>
+                <Command><Id>22</Id><Description>TF = 180 degrees, SR = 80%</Description></Command>
+                <Command><Id>23</Id><Description>TF = 180 degrees, SR = 100%</Description></Command>
+                <Command><Id>24</Id><Description>TF = 225 degrees, SR = 20%</Description></Command>
+                <Command><Id>25</Id><Description>TF = 225 degrees, SR = 60%</Description></Command>
+                <Command><Id>26</Id><Description>TF = 225 degrees, SR = 100%</Description></Command>
+                <Command><Id>27</Id><Description>TF = 270 degrees, SR = 20%</Description></Command>
+                <Command><Id>28</Id><Description>TF = 270 degrees, SR = 40%</Description></Command>
+                <Command><Id>29</Id><Description>TF = 270 degrees, SR = 80%</Description></Command>
+                <Command><Id>30</Id><Description>TF = 270 degrees, SR = 100%</Description></Command>
+                <Command><Id>31</Id><Description>TF = 315 degrees, SR = 20%</Description></Command>
+            </Commands>
+            <Commands>
+                <Precursor>2</Precursor>
+                <Command><Id>0</Id><Description>TF = 315 degrees, SR = 40%</Description></Command>
+                <Command><Id>1</Id><Description>TF = 315 degrees, SR = 60%</Description></Command>
+                <Command><Id>2</Id><Description>TF = 315 degrees, SR = 80%</Description></Command>
+                <Command><Id>3</Id><Description>TF = 315 degrees, SR = 100%</Description></Command>
+                <Command><Id>4</Id><Description>TF = 330 degrees, SR = 40%</Description></Command>
+                <Command><Id>5</Id><Description>TF = 330 degrees, SR = 100%</Description></Command>
+                <Command><Id>6</Id><Description>TF = 345 degrees, SR = 40%</Description></Command>
+                <Command><Id>7</Id><Description>TF = 345 degrees, SR = 100%</Description></Command>
+                <Command><Id>8</Id><Description>TF = TF - 15 deg / SR = SR - 20%</Description></Command>
+                <Command><Id>9</Id><Description>TF = TF / SR = SR - 20%</Description></Command>
+                <Command><Id>10</Id><Description>TF = TF + 15 deg / SR = SR - 20%</Description></Command>
+                <Command><Id>11</Id><Description>TF = TF - 15 deg / SR = SR</Description></Command>
+                <Command><Id>12</Id><Description>TF = TF + 15 deg / SR = SR</Description></Command>
+                <Command><Id>13</Id><Description>TF = TF - 15 deg / SR = SR + 20%</Description></Command>
+                <Command><Id>14</Id><Description>TF = TF / SR = SR + 20%</Description></Command>
+                <Command><Id>15</Id><Description>TF = TF + 15 deg / SR = SR + 20%</Description></Command>
+                <Command><Id>16</Id><Description>Steering Mode: 0 (Normal)</Description></Command>
+                <Command><Id>17</Id><Description>Steering Mode: 1 (2 minute HIA)</Description></Command>
+                <Command><Id>18</Id><Description>Steering Mode: 2 (High ROP)</Description></Command>
+                <Command><Id>19</Id><Description>Steering Mode: 1 (5 minute HIA)</Description></Command>
+                <Command><Id>20</Id><Description>Downlink Bit Period: 18 seconds</Description></Command>
+                <Command><Id>21</Id><Description>Downlink Bit Period: 36 seconds</Description></Command>
+                <Command><Id>22</Id><Description>Downlink Bit Period: 54 seconds</Description></Command>
+                <Command><Id>23</Id><Description>ROP Index: 1</Description></Command>
+                <Command><Id>24</Id><Description>ROP Index: 2</Description></Command>
+                <Command><Id>25</Id><Description>ROP Index: 3</Description></Command>
+                <Command><Id>26</Id><Description>ROP Index: 4</Description></Command>
+                <Command><Id>27</Id><Description>ROP Index: 5</Description></Command>
+                <Command><Id>28</Id><Description>ROP Index: 6</Description></Command>
+                <Command><Id>29</Id><Description>Angle X Source: 0</Description></Command>
+                <Command><Id>30</Id><Description>Angle X Source: 1</Description></Command>
+                <Command><Id>31</Id><Description>Angle X Source: 2</Description></Command>
+            </Commands>
+        </CommandList>
+        </Tool>
+
+    <Tool>
+        <Name>PowerDrive Xceed CPU 41</Name>
+        <SlaveAddress>142</SlaveAddress>
+        <CommandList>
+            <Mode>0</Mode>
+            <ModeDescription>High Definition Steering</ModeDescription>
+            <Commands>
+                <Precursor>1</Precursor>
+                <Command><Id>0</Id><Description>Absolute Tool Face: 0 degrees</Description></Command>
+                <Command><Id>1</Id><Description>Absolute Tool Face: 12 degrees</Description></Command> 
+                <Command><Id>2</Id><Description>Absolute Tool Face: 24 degrees</Description></Command>
+                <Command><Id>3</Id><Description>Absolute Tool Face: 36 degrees</Description></Command>
+                <Command><Id>4</Id><Description>Absolute Tool Face: 48 degrees</Description></Command>
+                <Command><Id>5</Id><Description>Absolute Tool Face: 60 degrees</Description></Command>
+                <Command><Id>6</Id><Description>Absolute Tool Face: 72 degrees</Description></Command>
+                <Command><Id>7</Id><Description>Absolute Tool Face: 84 degrees</Description></Command>
+                <Command><Id>8</Id><Description>Absolute Tool Face: 96 degrees</Description></Command>
+                <Command><Id>9</Id><Description>Absolute Tool Face: 108 degrees</Description></Command>
+                <Command><Id>10</Id><Description>Absolute Tool Face: 120 degrees</Description></Command>
+                <Command><Id>11</Id><Description>Absolute Tool Face: 132 degrees</Description></Command>
+                <Command><Id>12</Id><Description>Absolute Tool Face: 144 degrees</Description></Command>
+                <Command><Id>13</Id><Description>Absolute Tool Face: 156 degrees</Description></Command>
+                <Command><Id>14</Id><Description>Absolute Tool Face: 168 degrees</Description></Command>
+                <Command><Id>15</Id><Description>Absolute Tool Face: 180 degrees</Description></Command>
+                <Command><Id>16</Id><Description>Absolute Tool Face: 192 degrees</Description></Command>
+                <Command><Id>17</Id><Description>Absolute Tool Face: 204 degrees</Description></Command>
+                <Command><Id>18</Id><Description>Absolute Tool Face: 216 degrees</Description></Command>
+                <Command><Id>19</Id><Description>Absolute Tool Face: 228 degrees</Description></Command>
+                <Command><Id>20</Id><Description>Absolute Tool Face: 240 degrees</Description></Command>
+                <Command><Id>21</Id><Description>Absolute Tool Face: 252 degrees</Description></Command>
+                <Command><Id>22</Id><Description>Absolute Tool Face: 264 degrees</Description></Command>
+                <Command><Id>23</Id><Description>Absolute Tool Face: 276 degrees</Description></Command>
+                <Command><Id>24</Id><Description>Absolute Tool Face: 288 degrees</Description></Command>
+                <Command><Id>25</Id><Description>Absolute Tool Face: 300 degrees</Description></Command>
+                <Command><Id>26</Id><Description>Absolute Tool Face: 312 degrees</Description></Command>
+                <Command><Id>27</Id><Description>Absolute Tool Face: 324 degrees</Description></Command>
+                <Command><Id>28</Id><Description>Absolute Tool Face: 336 degrees</Description></Command>
+                <Command><Id>29</Id><Description>Absolute Tool Face: 348 degrees</Description></Command>
+                <Command><Id>30</Id><Description>Decrease Tool Face by 6 degrees</Description></Command>
+                <Command><Id>31</Id><Description>Increase Tool Face by 6 degrees</Description></Command>
+            </Commands>
+            <Commands>
+                <Precursor>2</Precursor>
+                <Command><Id>0</Id><Description>Steering Ratio: 0%</Description></Command>
+                <Command><Id>1</Id><Description>Steering Ratio: 10%</Description></Command>
+                <Command><Id>2</Id><Description>Steering Ratio: 20%</Description></Command>
+                <Command><Id>3</Id><Description>Steering Ratio: 30%</Description></Command>
+                <Command><Id>4</Id><Description>Steering Ratio: 40%</Description></Command>
+                <Command><Id>5</Id><Description>Steering Ratio: 50%</Description></Command>
+                <Command><Id>6</Id><Description>Steering Ratio: 60%</Description></Command>
+                <Command><Id>7</Id><Description>Steering Ratio: 70%</Description></Command>
+                <Command><Id>8</Id><Description>Steering Ratio: 80%</Description></Command>
+                <Command><Id>9</Id><Description>Steering Ratio: 90%</Description></Command>
+                <Command><Id>10</Id><Description>Steering Ratio: 100%</Description></Command>
+                <Command><Id>11</Id><Description>Reserved for Future Use</Description></Command>
+                <Command><Id>12</Id><Description>Reserved for Future Use</Description></Command>
+                <Command><Id>13</Id><Description>Reserved for Future Use</Description></Command>
+                <Command><Id>14</Id><Description>Toggle between Gyro and Magnetometer Drilling Mode</Description></Command>
+                <Command><Id>15</Id><Description>Toggle Toolface Rotation Direction</Description></Command>
+                <Command><Id>16</Id><Description>Steering Mode: 0 (Normal)</Description></Command>
+                <Command><Id>17</Id><Description>Steering Mode: 1 (2 minute HIA)</Description></Command>
+                <Command><Id>18</Id><Description>Steering Mode: 2 (High ROP)</Description></Command>
+                <Command><Id>19</Id><Description>Steering Mode: 1 (5 minute HIA)</Description></Command>
+                <Command><Id>20</Id><Description>Downlink Bit Period: 18 seconds</Description></Command>
+                <Command><Id>21</Id><Description>Downlink Bit Period: 36 seconds</Description></Command>
+                <Command><Id>22</Id><Description>Downlink Bit Period: 54 seconds</Description></Command>
+                <Command><Id>23</Id><Description>ROP Index: 1</Description></Command>
+                <Command><Id>24</Id><Description>ROP Index: 2</Description></Command>
+                <Command><Id>25</Id><Description>ROP Index: 3</Description></Command>
+                <Command><Id>26</Id><Description>ROP Index: 4</Description></Command>
+                <Command><Id>27</Id><Description>ROP Index: 5</Description></Command>
+                <Command><Id>28</Id><Description>ROP Index: 6</Description></Command>
+                <Command><Id>29</Id><Description>Angle X Source: 0</Description></Command>
+                <Command><Id>30</Id><Description>Angle X Source: 1</Description></Command>
+                <Command><Id>31</Id><Description>Angle X Source: 2</Description></Command>
+            </Commands>
+        </CommandList>
+        <CommandList>
+            <Mode>1</Mode>
+            <ModeDescription>Hold Inclination and Azimuth</ModeDescription>
+            <Commands>
+                <Precursor>1</Precursor>
+                <Command><Id>0</Id><Description>Decrease Inclination: 0.5 degrees</Description></Command>
+                <Command><Id>1</Id><Description>Decrease Inclination: 0.4 degrees</Description></Command> 
+                <Command><Id>2</Id><Description>Decrease Inclination: 0.3 degrees</Description></Command>
+                <Command><Id>3</Id><Description>Decrease Inclination: 0.2 degrees</Description></Command>
+                <Command><Id>4</Id><Description>Decrease Inclination: 0.1 degrees</Description></Command>
+                <Command><Id>5</Id><Description>Increase Inclination: 0.1 degrees</Description></Command>
+                <Command><Id>6</Id><Description>Increase Inclination: 0.2 degrees</Description></Command>
+                <Command><Id>7</Id><Description>Increase Inclination: 0.3 degrees</Description></Command>
+                <Command><Id>8</Id><Description>Increase Inclination: 0.4 degrees</Description></Command>
+                <Command><Id>9</Id><Description>Increase Inclination: 0.5 degrees</Description></Command>
+                <Command><Id>10</Id><Description>Decrease Azimuth: 3.0 degrees</Description></Command>
+                <Command><Id>11</Id><Description>Decrease Azimuth: 2.0 degrees</Description></Command>
+                <Command><Id>12</Id><Description>Decrease Azimuth: 1.0 degrees</Description></Command>
+                <Command><Id>13</Id><Description>Decrease Azimuth: 0.5 degrees</Description></Command>
+                <Command><Id>14</Id><Description>Increase Azimuth: 0.5 degrees</Description></Command>
+                <Command><Id>15</Id><Description>Increase Azimuth: 1.0 degrees</Description></Command>
+                <Command><Id>16</Id><Description>Increase Azimuth: 2.0 degrees</Description></Command>
+                <Command><Id>17</Id><Description>Increase Azimuth: 3.0 degrees</Description></Command>
+                <Command><Id>18</Id><Description>Remove HIA Steering Ratio Limit</Description></Command>
+                <Command><Id>19</Id><Description>Apply Steering Ratio limit of 10%</Description></Command>
+                <Command><Id>20</Id><Description>Apply Steering Ratio limit of 20%</Description></Command>
+                <Command><Id>21</Id><Description>Apply Steering Ratio limit of 30%</Description></Command>
+                <Command><Id>22</Id><Description>Apply Steering Ratio limit of 40%</Description></Command>
+                <Command><Id>23</Id><Description>Apply Steering Ratio limit of 50%</Description></Command>
+                <Command><Id>24</Id><Description>Apply Steering Ratio limit of 60%</Description></Command>
+                <Command><Id>25</Id><Description>Apply Steering Ratio limit of 70%</Description></Command>
+                <Command><Id>26</Id><Description>Apply Steering Ratio limit of 80%</Description></Command>
+                <Command><Id>27</Id><Description>Apply Steering Ratio limit of 90%</Description></Command>
+                <Command><Id>28</Id><Description>Decrease Inclination: 1.0 degrees</Description></Command>
+                <Command><Id>29</Id><Description>Increase Inclination: 1.0 degrees</Description></Command>
+                <Command><Id>30</Id><Description>(Reserved for future use)</Description></Command>
+                <Command><Id>31</Id><Description>(Reserved for future use)</Description></Command>
+            </Commands>
+            <Commands>
+                <Precursor>2</Precursor>
+                <Command><Id>0</Id><Description>Switch from HIT to HIA</Description></Command>
+                <Command><Id>1</Id><Description>Engage HIT:50% Right</Description></Command>
+                <Command><Id>2</Id><Description>Engage HIT:40% Right</Description></Command>
+                <Command><Id>3</Id><Description>Engage HIT:30% Right</Description></Command>
+                <Command><Id>4</Id><Description>Engage HIT:20% Right</Description></Command>
+                <Command><Id>5</Id><Description>Engage HIT:10% Right</Description></Command>
+                <Command><Id>6</Id><Description>Engage HIT:10% Left</Description></Command>
+                <Command><Id>7</Id><Description>Engage HIT:20% Left</Description></Command>
+                <Command><Id>8</Id><Description>Engage HIT:30% Left</Description></Command>
+                <Command><Id>9</Id><Description>Engage HIT:40% Left</Description></Command>
+                <Command><Id>10</Id><Description>Engage HIT:50% Left</Description></Command>
+                <Command><Id>11</Id><Description>Engage Pure Inclination Hold</Description></Command>
+                <Command><Id>12</Id><Description>Select Eastern Solution of Cont Azimuth</Description></Command>
+                <Command><Id>13</Id><Description>Select Western Solution of Cont Azimuth</Description></Command>
+                <Command><Id>14</Id><Description>Toggle between Gyro and Magnetometer Drilling Mode</Description></Command>
+                <Command><Id>15</Id><Description>Toggle Toolface Rotation Direction</Description></Command>
+                <Command><Id>16</Id><Description>Steering Mode: 0 (Normal)</Description></Command>
+                <Command><Id>17</Id><Description>Steering Mode: 1 (2 minute HIA)</Description></Command>
+                <Command><Id>18</Id><Description>Steering Mode: 2 (High ROP)</Description></Command>
+                <Command><Id>19</Id><Description>Steering Mode: 1 (5 minute HIA)</Description></Command>
+                <Command><Id>20</Id><Description>Downlink Bit Period: 18 seconds</Description></Command>
+                <Command><Id>21</Id><Description>Downlink Bit Period: 36 seconds</Description></Command>
+                <Command><Id>22</Id><Description>Downlink Bit Period: 54 seconds</Description></Command>
+                <Command><Id>23</Id><Description>1 Minute HIA (100% Steering Disabled)</Description></Command>
+                <Command><Id>24</Id><Description>1 Minute HIA (100% Steering Enabled)</Description></Command>
+                <Command><Id>25</Id><Description>2 Minute HIA (100% Steering Disabled)</Description></Command>
+                <Command><Id>26</Id><Description>2 Minute HIA (100% Steering Enabled)</Description></Command>
+                <Command><Id>27</Id><Description>5 Minute HIA </Description></Command>
+                <Command><Id>28</Id><Description>(Reserved for future use)</Description></Command>
+                <Command><Id>29</Id><Description>Angle X Source: 0</Description></Command>
+                <Command><Id>30</Id><Description>Angle X Source: 1</Description></Command>
+                <Command><Id>31</Id><Description>Angle X Source: 2</Description></Command>
+            </Commands>
+        </CommandList>
+    <CommandList>
+            <Mode>2</Mode>
+            <ModeDescription>High ROP Steering</ModeDescription>
+            <Commands>
+                <Precursor>1</Precursor>
+                <Command><Id>0</Id><Description>TF = 0 degrees, SR = 0%</Description></Command>
+                <Command><Id>1</Id><Description>TF = 0 degrees, SR = 20%</Description></Command>
+                <Command><Id>2</Id><Description>TF = 0 degrees, SR = 40%</Description></Command>
+                <Command><Id>3</Id><Description>TF = 0 degrees, SR = 60%</Description></Command>
+                <Command><Id>4</Id><Description>TF = 0 degrees, SR = 80%</Description></Command>
+                <Command><Id>5</Id><Description>TF = 0 degrees, SR = 100%</Description></Command>
+                <Command><Id>6</Id><Description>TF = 15 degrees, SR = 40%</Description></Command>
+                <Command><Id>7</Id><Description>TF = 15 degrees, SR = 100%</Description></Command>
+                <Command><Id>8</Id><Description>TF = 45 degrees, SR = 20%</Description></Command>
+                <Command><Id>9</Id><Description>TF = 45 degrees, SR = 40%</Description></Command>
+                <Command><Id>10</Id><Description>TF = 45 degrees, SR = 60%</Description></Command>
+                <Command><Id>11</Id><Description>TF = 45 degrees, SR = 80%</Description></Command>
+                <Command><Id>12</Id><Description>TF = 45 degrees, SR = 100%</Description></Command>
+                <Command><Id>13</Id><Description>TF = 90 degrees, SR = 20%</Description></Command>
+                <Command><Id>14</Id><Description>TF = 90 degrees, SR = 40%</Description></Command>
+                <Command><Id>15</Id><Description>TF = 90 degrees, SR = 80%</Description></Command>
+                <Command><Id>16</Id><Description>TF = 90 degrees, SR = 100%</Description></Command>
+                <Command><Id>17</Id><Description>TF = 135 degrees, SR = 20%</Description></Command>
+                <Command><Id>18</Id><Description>TF = 135 degrees, SR = 60%</Description></Command>
+                <Command><Id>19</Id><Description>TF = 135 degrees, SR = 100%</Description></Command>
+                <Command><Id>20</Id><Description>TF = 180 degrees, SR = 20%</Description></Command>
+                <Command><Id>21</Id><Description>TF = 180 degrees, SR = 40%</Description></Command>
+                <Command><Id>22</Id><Description>TF = 180 degrees, SR = 80%</Description></Command>
+                <Command><Id>23</Id><Description>TF = 180 degrees, SR = 100%</Description></Command>
+                <Command><Id>24</Id><Description>TF = 225 degrees, SR = 20%</Description></Command>
+                <Command><Id>25</Id><Description>TF = 225 degrees, SR = 60%</Description></Command>
+                <Command><Id>26</Id><Description>TF = 225 degrees, SR = 100%</Description></Command>
+                <Command><Id>27</Id><Description>TF = 270 degrees, SR = 20%</Description></Command>
+                <Command><Id>28</Id><Description>TF = 270 degrees, SR = 40%</Description></Command>
+                <Command><Id>29</Id><Description>TF = 270 degrees, SR = 80%</Description></Command>
+                <Command><Id>30</Id><Description>TF = 270 degrees, SR = 100%</Description></Command>
+                <Command><Id>31</Id><Description>TF = 315 degrees, SR = 20%</Description></Command>
+            </Commands>
+            <Commands>
+                <Precursor>2</Precursor>
+                <Command><Id>0</Id><Description>TF = 315 degrees, SR = 40%</Description></Command>
+                <Command><Id>1</Id><Description>TF = 315 degrees, SR = 60%</Description></Command>
+                <Command><Id>2</Id><Description>TF = 315 degrees, SR = 80%</Description></Command>
+                <Command><Id>3</Id><Description>TF = 315 degrees, SR = 100%</Description></Command>
+                <Command><Id>4</Id><Description>TF = 330 degrees, SR = 40%</Description></Command>
+                <Command><Id>5</Id><Description>TF = 330 degrees, SR = 100%</Description></Command>
+                <Command><Id>6</Id><Description>TF = 345 degrees, SR = 40%</Description></Command>
+                <Command><Id>7</Id><Description>TF = 345 degrees, SR = 100%</Description></Command>
+                <Command><Id>8</Id><Description>TF = TF - 15 deg / SR = SR - 20%</Description></Command>
+                <Command><Id>9</Id><Description>TF = TF / SR = SR - 20%</Description></Command>
+                <Command><Id>10</Id><Description>TF = TF + 15 deg / SR = SR - 20%</Description></Command>
+                <Command><Id>11</Id><Description>TF = TF - 15 deg / SR = SR</Description></Command>
+                <Command><Id>12</Id><Description>TF = TF + 15 deg / SR = SR</Description></Command>
+                <Command><Id>13</Id><Description>TF = TF - 15 deg / SR = SR + 20%</Description></Command>
+                <Command><Id>14</Id><Description>TF = TF / SR = SR + 20%</Description></Command>
+                <Command><Id>15</Id><Description>TF = TF + 15 deg / SR = SR + 20%</Description></Command>
+                <Command><Id>16</Id><Description>Steering Mode: 0 (Normal)</Description></Command>
+                <Command><Id>17</Id><Description>Steering Mode: 1 (2 minute HIA)</Description></Command>
+                <Command><Id>18</Id><Description>Steering Mode: 2 (High ROP)</Description></Command>
+                <Command><Id>19</Id><Description>Steering Mode: 1 (5 minute HIA)</Description></Command>
+                <Command><Id>20</Id><Description>Downlink Bit Period: 18 seconds</Description></Command>
+                <Command><Id>21</Id><Description>Downlink Bit Period: 36 seconds</Description></Command>
+                <Command><Id>22</Id><Description>Downlink Bit Period: 54 seconds</Description></Command>
+                <Command><Id>23</Id><Description>ROP Index: 1</Description></Command>
+                <Command><Id>24</Id><Description>ROP Index: 2</Description></Command>
+                <Command><Id>25</Id><Description>ROP Index: 3</Description></Command>
+                <Command><Id>26</Id><Description>ROP Index: 4</Description></Command>
+                <Command><Id>27</Id><Description>ROP Index: 5</Description></Command>
+                <Command><Id>28</Id><Description>ROP Index: 6</Description></Command>
+                <Command><Id>29</Id><Description>Angle X Source: 0</Description></Command>
+                <Command><Id>30</Id><Description>Angle X Source: 1</Description></Command>
+                <Command><Id>31</Id><Description>Angle X Source: 2</Description></Command>
+            </Commands>
+        </CommandList>
+        </Tool>
+
 </DownlinkCommands>
