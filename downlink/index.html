@@ -288,6 +288,10 @@
             gap: 10px;
         }
 
+        .settings-grid > div {
+            min-width: 0;
+        }
+
         label {
             display: block;
             font-size: 0.75rem;
@@ -308,6 +312,9 @@
             appearance: none;
             cursor: pointer;
             transition: border-color 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         
         select:focus {
@@ -610,7 +617,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </main>
 
     <footer>
-        <p>Simple Downlink v4.13 11-Dec-26 by https://ronnarong.dev</p>
+        <p>Simple Downlink v4.14 11-Dec-26 by https://ronnarong.dev</p>
     </footer>
 
     <script src="DLTime.js"></script>
@@ -968,11 +975,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             updateDescription();
         }
 
+        // Show each command's description in the Command Sequence list for the
+        // selected tool and page, e.g. "1-7 (Set TF = 36 degrees, SR = 50%)".
+        // Only the label changes; option values stay as the command code.
+        function updateCmdLabels() {
+            const tool = document.getElementById('toolSelect').value;
+            const page = document.getElementById('pageSelect').value;
+            for (const opt of document.getElementById('cmdSelect').options) {
+                if (opt.dataset.base === undefined) opt.dataset.base = opt.textContent;
+                if (opt.value === '0-0') continue;
+                const desc = descMap[tool]?.[page]?.[opt.value];
+                if (!desc) opt.textContent = opt.dataset.base;
+                else if (/^\(.*\)$/.test(desc)) opt.textContent = opt.value + ' ' + desc;
+                else opt.textContent = opt.value + ' (' + desc + ')';
+            }
+        }
         function updateDescription() {
             const cmdVal = document.getElementById('cmdSelect').value;
             const tool = document.getElementById('toolSelect').value;
             const page = document.getElementById('pageSelect').value;
             const el = document.getElementById('cmdDescription');
+            updateCmdLabels();
             if (cmdVal === '0-0') {
                 el.textContent = 'Select a command to see its description.';
                 return;
