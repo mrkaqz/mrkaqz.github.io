@@ -16669,4 +16669,2674 @@
 	</CommandList>
 </Tool>
 
+  <Tool>
+    <Name>PowerDrive Xcel 2.0</Name>
+    <SlaveAddress>253</SlaveAddress>
+    <CommandList>
+      <Mode>0</Mode>
+      <ModeDescription>High Definition Steering</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Absolute Tool Face: 0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Absolute Tool Face: 12 degrees</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Absolute Tool Face: 24 degrees</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Absolute Tool Face: 36 degrees</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Absolute Tool Face: 48 degrees</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Absolute Tool Face: 60 degrees</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Absolute Tool Face: 72 degrees</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Absolute Tool Face: 84 degrees</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Absolute Tool Face: 96 degrees</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Absolute Tool Face: 108 degrees</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Absolute Tool Face: 120 degrees</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Absolute Tool Face: 132 degrees</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Absolute Tool Face: 144 degrees</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Absolute Tool Face: 156 degrees</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Absolute Tool Face: 168 degrees</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Absolute Tool Face: 180 degrees</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Absolute Tool Face: 192 degrees</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Absolute Tool Face: 204 degrees</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Absolute Tool Face: 216 degrees</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Absolute Tool Face: 228 degrees</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Absolute Tool Face: 240 degrees</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Absolute Tool Face: 252 degrees</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Absolute Tool Face: 264 degrees</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Absolute Tool Face: 276 degrees</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Absolute Tool Face: 288 degrees</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Absolute Tool Face: 300 degrees</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Absolute Tool Face: 312 degrees</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Absolute Tool Face: 324 degrees</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Absolute Tool Face: 336 degrees</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Absolute Tool Face: 348 degrees</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Decrease Tool Face by 6 degrees</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Increase Tool Face by 6 degrees</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Steering Ratio: 0%</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Steering Ratio: 10%</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Steering Ratio: 20%</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Steering Ratio: 30%</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Steering Ratio: 40%</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Steering Ratio: 50%</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Steering Ratio: 60%</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Steering Ratio: 70%</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Steering Ratio: 80%</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Steering Ratio: 90%</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Steering Ratio: 100%</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Toggle High Dip Mode</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Engage CLink Power</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Disengage CLink Power</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Toggle Toolface Rotation Direction</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 0 (Normal)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 1 (2 minute HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 2 (High ROP)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Steering Mode: 1 (5 min 20 sec HIA)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Toggle Drill Cycle Variant (Static/Dynamic)</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>ROP Index: 1 (Static 64 min DCT or  Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>ROP Index: 2 (Static 32 min DCT or Fully Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>ROP Index: 3 (Static16 min DCT or Low ROP Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>ROP Index: 4 (Static 8 min DCT or Low ROP Fully Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>ROP Index: 5 (Static 4 min DCT)</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>ROP Index: 6 (Static 1 min DCT)</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+    <CommandList>
+      <Mode>1</Mode>
+      <ModeDescription>Hold Inclination and Azimuth</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Decrease Inclination: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Decrease Inclination: 0.4 degrees</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Decrease Inclination: 0.3 degrees</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Decrease Inclination: 0.2 degrees</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Decrease Inclination: 0.1 degrees</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Increase Inclination: 0.1 degrees</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Increase Inclination: 0.2 degrees</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Increase Inclination: 0.3 degrees</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Increase Inclination: 0.4 degrees</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Increase Inclination: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Decrease Azimuth: 3.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Decrease Azimuth: 2.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Decrease Azimuth: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Decrease Azimuth: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Increase Azimuth: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Increase Azimuth: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Increase Azimuth: 2.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Increase Azimuth: 3.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Remove HIA Steering Ratio Limit</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Apply Steering Ratio limit of 10%</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Apply Steering Ratio limit of 20%</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Apply Steering Ratio limit of 30%</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Apply Steering Ratio limit of 40%</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Apply Steering Ratio limit of 50%</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Apply Steering Ratio limit of 60%</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Apply Steering Ratio limit of 70%</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Apply Steering Ratio limit of 80%</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Apply Steering Ratio limit of 90%</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Decrease Inclination: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Increase Inclination: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Switch from HIT to HIA</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Engage HIT:50% Right</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Engage HIT:40% Right</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Engage HIT:30% Right</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Engage HIT:20% Right</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Engage HIT:10% Right</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Engage HIT:10% Left</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Engage HIT:20% Left</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Engage HIT:30% Left</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Engage HIT:40% Left</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Engage HIT:50% Left</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Engage Pure Inclination Hold</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Toggle Toolface Rotation Direction</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 0 (Normal)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 1 (2 minute HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 2 (High ROP)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Steering Mode: 1 (5 min 20 sec HIA)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Toggle Drill Cycle Variant (Static/Dynamic)</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>1 Minute HIA (100% Steering Disabled)</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>1 Minute HIA (100% Steering Enabled)</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>2 Minute HIA (100% Steering Disabled)</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>2 Minute HIA (100% Steering Enabled)</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>5 Minute HIA </Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+    <CommandList>
+      <Mode>2</Mode>
+      <ModeDescription>High ROP Steering</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>TF = 0 degrees, SR = 0%</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>TF = 0 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>TF = 0 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>TF = 0 degrees, SR = 60%</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>TF = 0 degrees, SR = 80%</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>TF = 0 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>TF = 15 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>TF = 15 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>TF = 45 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>TF = 45 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>TF = 45 degrees, SR = 60%</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>TF = 45 degrees, SR = 80%</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>TF = 45 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>TF = 90 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>TF = 90 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>TF = 90 degrees, SR = 80%</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>TF = 90 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>TF = 135 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>TF = 135 degrees, SR = 60%</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>TF = 135 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>TF = 180 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>TF = 180 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>TF = 180 degrees, SR = 80%</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>TF = 180 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>TF = 225 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>TF = 225 degrees, SR = 60%</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>TF = 225 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>TF = 270 degrees, SR = 20%</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>TF = 270 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>TF = 270 degrees, SR = 80%</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>TF = 270 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>TF = 315 degrees, SR = 20%</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>TF = 315 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>TF = 315 degrees, SR = 60%</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>TF = 315 degrees, SR = 80%</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>TF = 315 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>TF = 330 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>TF = 330 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>TF = 345 degrees, SR = 40%</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>TF = 345 degrees, SR = 100%</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>TF = TF - 15 deg / SR = SR - 20%</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>TF = TF / SR = SR - 20%</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>TF = TF + 15 deg / SR = SR - 20%</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>TF = TF - 15 deg / SR = SR</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>TF = TF + 15 deg / SR = SR</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>TF = TF - 15 deg / SR = SR + 20%</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>TF = TF / SR = SR + 20%</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>TF = TF + 15 deg / SR = SR + 20%</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 0 (Normal)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 1 (2 minute HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 2 (High ROP)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Steering Mode: 1 (5 min 20 sec HIA)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Toggle Drill Cycle Variant (Static/Dynamic)</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>ROP Index: 1 (Static 64 min DCT or  Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>ROP Index: 2 (Static 32 min DCT or Fully Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>ROP Index: 3 (Static 16 min DCT or Low ROP Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>ROP Index: 4 (Static 8 min DCT or Low ROP Dynamic mode)</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>ROP Index: 5 (Static 4 min DCT)</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>ROP Index: 6 (Static 1 min DCT)</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+  </Tool>
+
+  <Tool>
+    <Name>PowerDrive Xcel 3.0</Name>
+    <SlaveAddress>253</SlaveAddress>
+    <CommandList>
+      <Mode>0</Mode>
+      <ModeDescription>Manual Steering</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Absolute Tool Face: 0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Absolute Tool Face: 12 degrees</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Absolute Tool Face: 24 degrees</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Absolute Tool Face: 36 degrees</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Absolute Tool Face: 48 degrees</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Absolute Tool Face: 60 degrees</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Absolute Tool Face: 72 degrees</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Absolute Tool Face: 84 degrees</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Absolute Tool Face: 96 degrees</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Absolute Tool Face: 108 degrees</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Absolute Tool Face: 120 degrees</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Absolute Tool Face: 132 degrees</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Absolute Tool Face: 144 degrees</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Absolute Tool Face: 156 degrees</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Absolute Tool Face: 168 degrees</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Absolute Tool Face: 180 degrees</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Absolute Tool Face: 192 degrees</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Absolute Tool Face: 204 degrees</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Absolute Tool Face: 216 degrees</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Absolute Tool Face: 228 degrees</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Absolute Tool Face: 240 degrees</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Absolute Tool Face: 252 degrees</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Absolute Tool Face: 264 degrees</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Absolute Tool Face: 276 degrees</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Absolute Tool Face: 288 degrees</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Absolute Tool Face: 300 degrees</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Absolute Tool Face: 312 degrees</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Absolute Tool Face: 324 degrees</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Absolute Tool Face: 336 degrees</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Absolute Tool Face: 348 degrees</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Decrease Tool Face by 6 degrees</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Increase Tool Face by 6 degrees</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Steering Ratio: 0%</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Steering Ratio: 10%</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Steering Ratio: 20%</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Steering Ratio: 30%</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Steering Ratio: 40%</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Steering Ratio: 50%</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Steering Ratio: 60%</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Steering Ratio: 70%</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Steering Ratio: 80%</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Steering Ratio: 90%</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Steering Ratio: 100%</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Steering Mode: 1 (HV)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 2 (HIT)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 3 (HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 4 (AutoCurve)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>  
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Go to Engineering Page</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+    <CommandList>
+      <Mode>1</Mode>
+      <ModeDescription>Hold Vertical</ModeDescription>  
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Steering Mode: 0 (Manual)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 2 (HIT)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 3 (HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 4 (AutoCurve)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>  
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Go to Engineering Page</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+    <CommandList>
+      <Mode>2</Mode>
+      <ModeDescription>HIT</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Decrease Inclination: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Decrease Inclination: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Decrease Inclination: 0.4 degrees</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Decrease Inclination: 0.3 degrees</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Decrease Inclination: 0.2 degrees</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Decrease Inclination: 0.1 degrees</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Increase Inclination: 0.1 degrees</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Increase Inclination: 0.2 degrees</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Increase Inclination: 0.3 degrees</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Increase Inclination: 0.4 degrees</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Increase Inclination: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Increase Inclination: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Remove HIA Steering Ratio Limit</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Apply Steering Ratio limit of 10%</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Apply Steering Ratio limit of 20%</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Apply Steering Ratio limit of 30%</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Apply Steering Ratio limit of 40%</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Apply Steering Ratio limit of 50%</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Apply Steering Ratio limit of 60%</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Apply Steering Ratio limit of 70%</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Apply Steering Ratio limit of 80%</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Apply Steering Ratio limit of 90%</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Engage HIT 50% Right</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Engage HIT 40% Right</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Engage HIT 30% Right</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Engage HIT 20% Right</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Engage HIT 10% Right</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Engage HIT 10% Left</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Engage HIT 20% Left</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Engage HIT 30% Left</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Engage HIT 40% Left</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Engage HIT 50% Left</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Engage Pure Inclination Hold</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Steering Mode: 0 (Manual)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Steering Mode: 1 (HV)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 3 (HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 4 (AutoCurve)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>  
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Go to Engineering Page</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+    <CommandList>
+      <Mode>3</Mode>
+      <ModeDescription>HIA</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Decrease Inclination: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Decrease Inclination: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Decrease Inclination: 0.4 degrees</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Decrease Inclination: 0.3 degrees</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Decrease Inclination: 0.2 degrees</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Decrease Inclination: 0.1 degrees</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Increase Inclination: 0.1 degrees</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Increase Inclination: 0.2 degrees</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Increase Inclination: 0.3 degrees</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Increase Inclination: 0.4 degrees</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Increase Inclination: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Increase Inclination: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Decrease Azimuth: 3.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Decrease Azimuth: 2.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Decrease Azimuth: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Decrease Azimuth: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Increase Azimuth: 0.5 degrees</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Increase Azimuth: 1.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Increase Azimuth: 2.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Increase Azimuth: 3.0 degrees</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Remove HIA Steering Ratio Limit</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Apply Steering Ratio limit of 10%</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Apply Steering Ratio limit of 20%</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Apply Steering Ratio limit of 30%</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Apply Steering Ratio limit of 40%</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Apply Steering Ratio limit of 50%</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Apply Steering Ratio limit of 60%</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Apply Steering Ratio limit of 70%</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Apply Steering Ratio limit of 80%</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Apply Steering Ratio limit of 90%</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Steering Mode: 0 (Manual)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Steering Mode: 1 (HV)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 2 (HIT)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 4 (AutoCurve)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>  
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Go to Engineering Page</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+    <CommandList>
+      <Mode>4</Mode>
+      <ModeDescription>Auto-Curve</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Toggle between AutoCurve and AutoBuild</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Manual Reset AutoCurve</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Set AutoCurve Target DLS 0deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Set AutoCurve Target DLS 1deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Set AutoCurve Target DLS 2deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Set AutoCurve Target DLS 3deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Set AutoCurve Target DLS 4deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Set AutoCurve Target DLS 5deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Set AutoCurve Target DLS 6deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Set AutoCurve Target DLS 7deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Set AutoCurve Target DLS 8deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Increase Target DLS 0.5 deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Increase Target DLS 1.0 deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Decrease Target DLS 0.5 deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Decrease Target DLS 1.0 deg/100ft</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Increase target ROP 25%</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Decrease target ROP 25%</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Return to pre-programmed target ROP</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Set TF Target to 0 degrees (default entry condition - High Side GTF)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Set TF Target to 18 degrees</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Set TF Target to 36 degrees</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Set TF Target to 45 degrees</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Set TF Target to 54 degrees</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Set TF Target to 72 degrees</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Set TF Target to 90 degrees</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Set TF Target to 108 degrees</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Set TF Target to 126 degrees</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Set TF Target to 135 degrees</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Set TF Target to 144 degrees</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Set TF Target to 162 degrees</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Set TF Target to 180 degrees</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Set TF Target to 198 degrees</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Set TF Target to 216 degrees</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Set TF Target to 225 degrees</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Set TF Target to 234 degrees</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Set TF Target to 252 degrees</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Set TF Target to 270 degrees</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Set TF Target to 288 degrees</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Set TF Target to 306 degrees</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Set TF Target to 315 degrees</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Set TF Target to 324 degrees</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Set TF Target to 342 degrees</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Increase TF Target by 6 deg</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Decrease TF Target by 6 deg</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Increase target ROP 50% </Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Decrease target ROP 50% </Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Steering Mode: 0 (Manual)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Steering Mode: 1 (HV)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 2 (HIT)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 2 (HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Steering Mode: 5 (Auto Return)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Go to Engineering Page</Description>
+        </Command>
+      </Commands>
+    </CommandList> 
+    <CommandList>
+      <Mode>5</Mode>
+      <ModeDescription>Auto Return</ModeDescription>
+      <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Increase ROP by 5ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Decrease ROP by 5ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Set ROP 5 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Set ROP 10 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Set ROP 20 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>Set ROP 40 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>Set ROP 60 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>Set ROP 80 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>Set ROP 100 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>Set ROP 120 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>Set ROP 140 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>Set ROP 160 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>Set ROP 180 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Set ROP 200 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Set ROP 220 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Set ROP 240 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Set ROP 260 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Set ROP 280 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Set ROP 300 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Set ROP 320 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Set ROP 340 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Set ROP 360 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Set ROP 380 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Set ROP 400 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Set ROP 420 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Set ROP 440 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Set ROP 460 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Set ROP 480 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Set ROP 500 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Set ROP 520 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Set ROP 540 ft/hr</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Set ROP 560 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Set ROP 580 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Set ROP 600 ft/hr</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>Go to Engineering Page</Description>
+        </Command>
+    </Commands>
+    </CommandList> 
+    <CommandList>
+      <Mode>6</Mode>
+      <ModeDescription>Engineering page</ModeDescription>
+    <Commands>
+        <Precursor>1</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>Static 64 min DCTAuto-return to page 0</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>Static 32 min DCTAuto-return to page 0</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>Static 16 min DCTAuto-return to page 0</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>Static 8 min DCTAuto-return to page 0</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>Static 4 min DCTAuto-return to page 0</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>Static 1 min DCTAuto-return to page 0</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>1 minute HIT (FAST HIT) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>1 minute HIT (100% Steering Enabled) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>2 minute HIT (100% Steering Disabled) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>2 minute HIT (100% Steering Enabled) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>5 minute HIT (NORMAL HIT) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>1 minute HIA (FAST HIA) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>1 minute HIA (100% Steering Enabled) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>2 minute HIA (100% Steering Disabled) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>2 minute HIA (100% Steering Enabled) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>5 minute HIA (NORMAL HIA) Auto-return to page 2</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>Fully Dynamic DCT Auto-return to previous page</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Fully Dynamic Low ROP DCT Auto-return to previous page</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Engage Clink Power</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Disengage Clink Power</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+      </Commands>
+      <Commands>
+        <Precursor>2</Precursor>
+        <Command>
+          <Id>0</Id>
+          <Description>(Reserved for future use)</Description>
+        </Command>
+        <Command>
+          <Id>1</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>2</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>3</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>4</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>5</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>6</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>7</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>8</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>9</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>10</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>11</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>12</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>13</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>14</Id>
+          <Description>Steering Mode: 0 (Manual)</Description>
+        </Command>
+        <Command>
+          <Id>15</Id>
+          <Description>Steering Mode: 1 (HV)</Description>
+        </Command>
+        <Command>
+          <Id>16</Id>
+          <Description>Steering Mode: 2 (HIT)</Description>
+        </Command>
+        <Command>
+          <Id>17</Id>
+          <Description>Steering Mode: 2 (HIA)</Description>
+        </Command>
+        <Command>
+          <Id>18</Id>
+          <Description>Steering Mode: 4 (AutoCurve)</Description>
+        </Command>
+        <Command>
+          <Id>19</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+        <Command>
+          <Id>20</Id>
+          <Description>Toggle between Dynamic DCT and Low ROP Dynamic DCT</Description>
+        </Command>
+        <Command>
+          <Id>21</Id>
+          <Description>Select Eastern Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>22</Id>
+          <Description>Select Western Solution of Cont Azimuth</Description>
+        </Command>
+        <Command>
+          <Id>23</Id>
+          <Description>Toggle between Gyro and Magnetometer Drilling Mode</Description>
+        </Command>
+        <Command>
+          <Id>24</Id>
+          <Description>Toggle toolface rotation direction</Description>
+        </Command>
+        <Command>
+          <Id>25</Id>
+          <Description>Toggle between Accelerometer and Magnetometer Toolface Source</Description>
+        </Command>
+        <Command>
+          <Id>26</Id>
+          <Description>Downlink Bit Period: 18 seconds</Description>
+        </Command>
+        <Command>
+          <Id>27</Id>
+          <Description>Downlink Bit Period: 36 seconds</Description>
+        </Command>
+        <Command>
+          <Id>28</Id>
+          <Description>Angle X Source: 0</Description>
+        </Command>
+        <Command>
+          <Id>29</Id>
+          <Description>Angle X Source: 1</Description>
+        </Command>
+        <Command>
+          <Id>30</Id>
+          <Description>Angle X Source: 2</Description>
+        </Command>
+        <Command>
+          <Id>31</Id>
+          <Description>(Reserved for Future Use)</Description>
+        </Command>
+      </Commands>
+    </CommandList>
+  </Tool>
+
 </DownlinkCommands>
