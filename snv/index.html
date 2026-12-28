@@ -9,133 +9,221 @@
 <style>
 :root {
   color-scheme: light dark;
-  --page: #e9edf0; --surface: #ffffff; --raised: #f4f6f8;
-  --ink: #141a20; --ink-2: #55616d; --line: #d3d9df; --grid: #e7eaed; --axis: #b9c0c7;
+  --page: #e9edf0; --surface: #ffffff; --raised: #f3f5f7;
+  --ink: #141a20; --ink-2: #4f5b67; --line: #d3d9df; --grid: #e7eaed; --axis: #b9c0c7; --control: #737e89;
   --series: #257de0; --accent: #14528f; --accent-ink: #ffffff;
-  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --on-serious: #1c0d04; --crit: #dc3c3d; --none: #8a949e;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --on-serious: #1c0d04; --crit: #cc2f30; --none: #8a949e;
   --on-good: #06230b; --on-warn: #1c1402; --on-crit: #ffffff; --on-none: #101418;
+  --tint: #fdf0f0;
+  /* bar fills get an edge in a darker shade, so each is at least 3:1 against its track */
+  --good-edge: #067516; --warn-edge: #8a5f00; --serious-edge: #a8461a; --none-edge: #626c76;
   --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #0d1013; --surface: #171b1f; --raised: #20252a;
-    --ink: #edf0f3; --ink-2: #9fa9b3; --line: #2e353c; --grid: #2a3036; --axis: #4a535b;
+    --ink: #edf0f3; --ink-2: #a6b0ba; --line: #2e353c; --grid: #2a3036; --axis: #4a535b; --control: #707b86;
     --series: #338ced; --accent: #6db0f5; --accent-ink: #06111d;
-    --crit: #e5504f; --none: #7d8791; --on-crit: #10090a;
+    --crit: #e5504f; --none: #7d8791; --on-crit: #10090a; --tint: #241719;
+    --good-edge: var(--good); --warn-edge: var(--warn); --serious-edge: var(--serious); --none-edge: var(--none);
   }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--body); }
-main, header, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-header { padding-top: 20px; padding-bottom: 8px; }
-h1 { font: 600 26px/1.25 var(--display); margin: 0 0 2px; }
-h2 { font: 600 19px/1.3 var(--display); margin: 0 0 10px; }
-h3 { font: 600 17px/1.3 var(--display); margin: 0; }
-p { margin: 0 0 8px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 var(--body); overflow-wrap: break-word; }
+main, header, footer { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 12px; padding-bottom: 8px; }
+h1 { font: 600 24px/1.25 var(--display); margin: 0; }
+h2 { font: 600 18px/1.3 var(--display); margin: 0; }
+h3 { font: 600 16px/1.3 var(--display); margin: 0; }
+p { margin: 0 0 6px; }
+ul { margin: 0; padding-left: 18px; }
 .muted { color: var(--ink-2); }
 .small { font-size: 13px; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin: 0 0 16px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin: 0 0 12px; min-width: 0; }
 button, input, select { font: inherit; color: inherit; }
 button, select, input[type=number], input[type=text] {
-  min-height: 40px; border: 1px solid var(--axis); border-radius: 4px; background: var(--surface); padding: 4px 10px; max-width: 100%;
+  min-height: 40px; border: 1px solid var(--control); border-radius: 4px; background: var(--surface); padding: 4px 10px; max-width: 100%;
 }
 button { cursor: pointer; }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 8px 18px; }
-button.link { border: 0; background: none; color: var(--accent); text-decoration: underline; padding: 4px 0; min-height: 32px; text-align: left; }
+button.link { border: 0; background: none; color: var(--accent); text-decoration: underline; padding: 0; min-height: 40px; text-align: left; }
+button[aria-expanded=true], button.seg[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+input:disabled, button:disabled { opacity: .55; cursor: default; }
 input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
 :focus-visible { outline: 3px solid var(--series); outline-offset: 2px; }
-label.check { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; }
+label.check { display: flex; gap: 8px; align-items: center; min-height: 40px; cursor: pointer; }
 .field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .field > span { font-size: 13px; color: var(--ink-2); }
-.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; }
+summary { cursor: pointer; font: 600 15px/1.5 var(--display); min-height: 40px; padding: 9px 0; }
+.quiet summary { font: 13px/1.5 var(--body); color: var(--ink-2); }
 
-#drop { border: 2px dashed var(--axis); text-align: center; padding: 34px 16px; }
-#drop.compact { text-align: left; padding: 12px 16px; border-style: solid; border-width: 1px; }
-body.dragging #drop { border-color: var(--series); background: var(--raised); }
-#drop.compact .intro { display: none; }
-#error { border-left: 6px solid var(--crit); }
-#fileSummary dl { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 0; }
-#fileSummary dt { font-size: 12px; color: var(--ink-2); }
-#fileSummary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-.chip { font-size: 12px; border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; overflow-wrap: anywhere; }
+/* empty state */
+#drop { border: 2px dashed var(--control); text-align: center; padding: 30px 16px; }
+body.dragging #drop, body.dragging #bar { border-color: var(--series); background: var(--raised); }
+#drop ul { display: inline-block; text-align: left; margin: 4px 0 14px; }
+#error, #rangeError { border-left: 6px solid var(--crit); }
+#busy:empty { display: none; }
 
-/* the verdict slab: the one loud thing on the page */
-.verdict { display: grid; grid-template-columns: 84px 1fr; margin: 0 0 16px; border-radius: 6px; overflow: hidden; background: var(--surface); border: 2px solid var(--state); }
-.verdict .mark { background: var(--state); color: var(--on-state); display: flex; align-items: center; justify-content: center; font: 700 44px/1 var(--display); }
-.verdict .text { padding: 14px 18px; min-width: 0; }
-.verdict .big { font: 700 32px/1.15 var(--display); margin: 0 0 4px; }
-.verdict ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
-.s-out { --state: var(--crit); --on-state: var(--on-crit); }
-.s-near { --state: var(--warn); --on-state: var(--on-warn); }
-.s-unconfirmed { --state: var(--serious); --on-state: var(--on-serious); }
-.s-ok { --state: var(--good); --on-state: var(--on-good); }
-.s-unassessable, .s-incomplete, .s-nodata, .s-info { --state: var(--none); --on-state: var(--on-none); }
-.badge { display: inline-flex; gap: 6px; align-items: center; border-radius: 3px; background: var(--state); color: var(--on-state); font: 600 13px/1.4 var(--display); padding: 2px 8px; white-space: nowrap; }
+/* the verdict slab: the one loud thing above the board */
+.verdict { display: grid; grid-template-columns: 76px minmax(0, 1fr); margin: 0 0 12px; border-radius: 6px; overflow: hidden; background: var(--surface); border: 2px solid var(--state); }
+.verdict .mark { background: var(--state); color: var(--on-state); display: flex; align-items: center; justify-content: center; font: 700 40px/1 var(--display); }
+.verdict .text { padding: 10px 16px; min-width: 0; }
+.verdict .big { font: 700 30px/1.15 var(--display); margin: 0 0 2px; }
+.verdict .items { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 0 20px; }
+.verdict .items button { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; border: 0; background: none; padding: 2px 0; text-align: left; line-height: 1.3; }
+.verdict .items .badge { justify-self: start; }
+.verdict .items b { font-weight: 600; text-decoration: underline; }
+.verdict .caveat { margin: 0 0 3px; }
+.s-out { --edge: var(--crit); --state: var(--crit); --on-state: var(--on-crit); }
+.s-near { --edge: var(--warn-edge); --state: var(--warn); --on-state: var(--on-warn); }
+.s-unconfirmed { --edge: var(--serious-edge); --state: var(--serious); --on-state: var(--on-serious); }
+.s-ok { --edge: var(--good-edge); --state: var(--good); --on-state: var(--on-good); }
+.s-unassessable, .s-incomplete, .s-nodata, .s-info { --edge: var(--none-edge); --state: var(--none); --on-state: var(--on-none); }
+.badge { display: inline-flex; gap: 5px; align-items: center; border: 1px solid var(--state); border-radius: 3px; background: var(--state); color: var(--on-state); font: 600 12.5px/1.35 var(--display); padding: 1px 6px; white-space: nowrap; }
+/* passes and unknowns stay quiet so the problems are what stands out */
+.badge.s-ok { background: transparent; color: var(--ink); }
+.badge.s-nodata, .badge.s-unassessable, .badge.s-incomplete, .badge.s-info { background: transparent; color: var(--ink); border-style: dashed; }
+#settingsNote { border-left: 6px solid var(--warn); }
+#settingsNote ul { margin: 4px 0 8px; }
 
-.tool { background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--state); border-radius: 6px; padding: 12px 14px; margin: 0 0 12px; }
-.tool > .head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
-.tool > .head .muted { font-size: 13px; }
-.crit { display: grid; grid-template-columns: minmax(150px, 1.2fr) minmax(120px, 2fr) minmax(140px, 1fr); gap: 2px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); margin-top: 8px; }
-.crit + .crit { margin-top: 0; }
-.crit .name button { font-weight: 600; }
-.crit .name { min-width: 0; }
-.crit .fig { font: 600 17px/1.25 var(--display); font-variant-numeric: tabular-nums; }
-.crit .fig small { font: 13px/1.4 var(--body); color: var(--ink-2); display: block; }
-.crit .note { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
-.bar { display: block; width: 100%; height: 22px; overflow: visible; }
-.bar .track { fill: var(--raised); stroke: var(--line); }
-.bar .fill { fill: var(--state); }
-.bar .near { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 2; }
-.bar .lim { stroke: var(--ink); stroke-width: 2; }
-
-#warnings ul { margin: 0; padding-left: 20px; }
-#warnings li { margin-bottom: 4px; overflow-wrap: anywhere; }
-summary { cursor: pointer; font: 600 17px/1.5 var(--display); min-height: 32px; }
-details[open] > summary { margin-bottom: 10px; }
+/* one control bar */
+#bar .facts { margin: 8px 0 0; }
+#bar .field input { width: 116px; }
+#bar .end { margin-left: auto; }
+.drawer { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.chip { font-size: 12px; border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; }
 .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 14px; margin-bottom: 10px; }
-.cfg { border-top: 1px solid var(--line); padding: 12px 0; }
-.cfg .row { margin-top: 6px; }
+.cfg { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+.cfg .row { margin: 6px 0; }
 .cfg .field { flex: 1 1 190px; max-width: 320px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; }
 th { font-weight: 600; color: var(--ink-2); }
 
-.chart { position: relative; margin-top: 8px; touch-action: pan-y; }
+/* limit board */
+#work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; margin-bottom: 12px; }
+#board { background: var(--surface); border: 1px solid var(--control); border-radius: 6px; min-width: 0; }
+.scale { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 8px 12px; font-size: 13px; color: var(--ink-2); }
+.cols, .mrow { display: grid; grid-template-columns: minmax(136px, .62fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
+.cols { padding: 0 12px 4px 18px; font: 600 14px/1.3 var(--display); }
+.group { border-top: 2px solid var(--control); }
+.ghead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 8px 12px 4px; }
+.gnote { padding: 0 12px 6px; margin: 0; font-size: 13px; color: var(--ink-2); }
+.mrow { width: 100%; border: 0; border-top: 1px solid var(--line); border-left: 6px solid transparent; border-radius: 0; padding: 6px 12px; text-align: left; line-height: 1.3; align-items: start; }
+.mrow:hover { background: var(--raised); }
+.mrow.s-out { border-left-color: var(--crit); background: var(--tint); }
+.mrow.s-near { border-left-color: var(--warn); }
+.mrow.s-unconfirmed { border-left-color: var(--serious); }
+.mrow[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: -2px; }
+.mname { display: block; min-width: 0; font-weight: 600; }
+.mname small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.cell { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "badge val" "bar bar" "rest rest" "flag flag"; gap: 2px 8px; align-content: start; min-width: 0; }
+/* heard, not seen: the column headers above show the level to sighted users */
+.cell .lvl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); grid-area: auto; }
+.cell { position: relative; }
+/* keyboard shortcuts between a row and its detail: visible only while focused */
+.skiplink { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.skiplink:focus { position: static; display: block; width: auto; height: auto; min-height: 40px; margin: 4px 8px; padding: 4px 10px; border: 1px solid var(--control); clip-path: none; }
+.alsoShort { display: none; }
+.mname .thr { font-variant-numeric: tabular-nums; }
+.cell .restShort { display: none; }
+.cell .badge { grid-area: badge; justify-self: start; align-self: center; }
+.cell .val { grid-area: val; justify-self: end; font: 600 16px/1.3 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
+.cell .bar { grid-area: bar; }
+.cell .rest, .cell .flag { grid-area: rest; font-size: 12.5px; color: var(--ink-2); }
+.cell .flag { grid-area: flag; color: var(--ink); }
+/* every bar shares one scale: the limit sits at two thirds, the last third is the overrun zone (to 150%) */
+.bar { display: block; position: relative; height: 16px; margin: 2px 0; }
+.bar .track { position: absolute; inset: 3px 0; background: var(--raised); border: 1px solid var(--control); border-radius: 2px; }
+.bar .fill { position: absolute; top: 3px; bottom: 3px; left: 0; background: var(--state); border: 1px solid var(--edge); border-right-width: 2px; border-radius: 2px 0 0 2px; }
+/* dashed line with a surface-coloured edge each side: readable over the track and over any fill */
+.bar .near { position: absolute; top: 3px; bottom: 3px; left: calc(53.33% - 1px); width: 3px; border: solid var(--surface); border-width: 0 1px; background: repeating-linear-gradient(var(--ink-2) 0 3px, var(--surface) 3px 5px); }
+.bar .lim { position: absolute; top: 0; bottom: 0; left: calc(66.667% - 1px); border-left: 2px solid var(--ink); }
+.bar .capped { position: absolute; top: 0; right: -1px; border-left: 9px solid var(--ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.bar.s-unconfirmed .fill { background: repeating-linear-gradient(135deg, var(--edge) 0 4px, transparent 4px 7px); min-width: 0; }
+.bar.s-incomplete .fill { background: repeating-linear-gradient(90deg, var(--edge) 0 3px, transparent 3px 6px); }
+.bar.s-unconfirmed .track, .bar.s-unassessable .track, .bar.s-incomplete .track, .bar.s-nodata .track { border-style: dashed; }
+.bar.s-unassessable .track { background: repeating-linear-gradient(45deg, var(--raised) 0 5px, var(--line) 5px 7px); }
+.bar.s-unassessable .fill { display: none; }
+.nodata { border-top: 1px solid var(--line); padding: 6px 12px; font-size: 13px; color: var(--ink-2); }
+
+/* detail of the selected row */
+#detail { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+#board #detail { border-width: 0 0 2px; border-radius: 0; background: var(--raised); }
+#detailFacts { margin: 6px 0; font-size: 13px; }
+#detail .seg { min-width: 88px; }
+#levelSwitch { align-items: center; }
+.chart { position: relative; margin-top: 6px; touch-action: pan-y; }
 .chart svg { display: block; width: 100%; overflow: visible; }
 .chart text { fill: var(--ink-2); font: 12px var(--body); font-variant-numeric: tabular-nums; }
-.chart text.strong { fill: var(--ink); font-weight: 600; }
+.chart text.strong { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
-.chart .axis { stroke: var(--axis); stroke-width: 1; }
+.chart .axis { stroke: var(--control); stroke-width: 1; }
 .chart .ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .chart .ref.medium { stroke-dasharray: 2 3; }
-#settingsNote { border-left: 6px solid var(--warn); }
-#settingsNote ul { margin: 0 0 8px; padding-left: 20px; overflow-wrap: anywhere; }
 .chart .line { stroke: var(--series); stroke-width: 2; fill: none; stroke-linejoin: round; }
 .chart .low { fill: var(--good); stroke: var(--surface); stroke-width: 1; }
 .chart .med { fill: var(--warn); stroke: var(--ink); stroke-width: .8; }
 .chart .high { fill: var(--crit); stroke: var(--surface); stroke-width: 1; }
 .chart .skip { fill: none; stroke: var(--none); stroke-width: 1.2; }
 .chart .cursor { stroke: var(--ink); stroke-width: 1.5; fill: none; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
-.legend span { display: inline-flex; gap: 6px; align-items: center; }
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px 24px; }
-.charts > div { min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; gap: 5px; align-items: center; }
+
+#warnings h3 { margin: 10px 0 2px; }
+#warnings li { margin-bottom: 3px; }
+.could li { break-inside: avoid; }
+.could h3 { break-after: avoid; }
+#warnings .could + .topics { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.could > div:first-child h3 { margin-top: 6px; }
 #tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 4px; padding: 6px 10px; font-size: 13px; max-width: 260px; white-space: pre-line; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
-@media (max-width: 620px) {
-  .crit { grid-template-columns: 1fr; }
-  .verdict { grid-template-columns: 48px 1fr; }
-  .verdict .mark { font-size: 28px; }
-  .verdict .big { font-size: 24px; }
-  .row > .field { flex: 1 1 120px; }
-  input[type=number] { width: 100%; }
-  .cfg .field { flex-basis: 100%; max-width: none; }
+footer { padding-bottom: 24px; font-size: 13px; color: var(--ink-2); }
+
+@media (min-width: 1100px) {
+  .could { column-count: 2; column-gap: 28px; }
+  #work.beside { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  #work.beside > #detail { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
 }
+@media (max-width: 700px) {
+  main, header, footer { padding-left: 10px; padding-right: 10px; }
+  .verdict { grid-template-columns: 34px minmax(0, 1fr); }
+  .verdict .mark { font-size: 22px; }
+  .verdict .text { padding: 8px 10px; }
+  .verdict .big { font-size: 22px; }
+  .verdict .items button { display: block; min-height: 40px; padding: 3px 0; }
+  .verdict .items .badge { margin-right: 6px; }
+  #bar .row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  #bar .row > label { grid-column: span 2; }
+  #bar .row > button { grid-column: span 3; }
+  #bar .field input { width: 100%; }
+  #rulesPanel .row, #toolPanel .row { display: flex; }
+  #bar .end { margin-left: 0; }
+  .cfg .field { flex-basis: 100%; max-width: none; }
+  .cols { display: none; }
+  .mrow { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 8px; }
+  .mname small { display: inline; margin-left: 6px; }
+  .cell { grid-template-columns: 46px 100px minmax(0, 1fr); grid-template-areas: "lvl badge val" "lvl bar rest" "lvl flag flag"; gap: 0 8px; }
+  .cell .lvl { display: block; position: static; width: auto; height: auto; overflow: visible; clip-path: none; grid-area: lvl; font: 600 13px/1.6 var(--display); }
+  .cell .lvl small { display: block; font: 11.5px/1.3 var(--body); color: var(--ink-2); }
+  .cell .badge { align-self: center; }
+  .cell .restText { display: none; }
+  .cell .restShort { display: block; align-self: center; }
+  .also { display: none; }
+  .alsoShort { display: inline; }
+  body.loaded header p { display: none; }
+  .cell .restShort { font-size: 12px; }
+  #warnings { font-size: 14px; }
+  #warnings ul { padding-left: 14px; }
+  .mname small { font-size: 11.5px; }
+  .mname .thr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -147,70 +235,76 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   <noscript><p class="panel">This page needs JavaScript.</p></noscript>
   <div id="verdict" aria-live="polite" hidden></div>
   <section class="panel" id="settingsNote" aria-label="Non-default settings" hidden></section>
+  <input type="file" id="file" name="file" accept=".las,.LAS,.txt" hidden>
+  <p id="busy" role="status" class="muted"></p>
   <section class="panel" id="drop" aria-label="Upload a LAS file">
-    <p class="intro">Drop a .las file here, or choose one.</p>
+    <h2>Check a run against its shock and vibration limits</h2>
+    <p>You need a time-based LAS 2.0 file (WRAP NO) with a TIME_1900 or TIME column and the shock, vibration or stick/slip channels. DEPTH and surface RPM are used when present.</p>
+    <ul>
+      <li>Which tool is out of spec, and by how much</li>
+      <li>How much of each limit is left</li>
+      <li>Where it happened, against depth and time</li>
+    </ul>
+    <p>Drop the .las file here, or choose one.</p>
     <button type="button" class="primary" id="pick">Upload LAS file</button>
-    <input type="file" id="file" name="file" accept=".las,.LAS,.txt" hidden>
-    <span id="busy" role="status" class="muted"></span>
-    <div id="fileSummary"></div>
   </section>
   <section class="panel" id="error" role="alert" hidden></section>
 
   <div id="results" hidden>
-    <section class="panel" aria-label="Range to evaluate">
+    <section class="panel" id="bar" aria-label="Range, tools and file">
       <div class="row">
         <label class="field"><span id="fromLabel">Depth from</span><input type="number" id="from" name="from" step="any" inputmode="decimal"></label>
         <label class="field"><span id="toLabel">to</span><input type="number" id="to" name="to" step="any" inputmode="decimal"></label>
         <button type="button" id="resetDepth">Whole file</button>
-        <label class="field"><span>Hold a reading at most (seconds)</span><input type="number" id="cap" name="cap" min="10" max="3600" step="10"></label>
+        <label class="field"><span>Hold limit (s)</span><input type="number" id="cap" name="cap" min="10" max="3600" step="10" title="A reading is held at most this many seconds"></label>
+        <button type="button" id="toolsButton" aria-expanded="false" aria-controls="toolPanel">Tools</button>
+        <button type="button" id="rulesButton" aria-expanded="false" aria-controls="rulesPanel">Counting rules</button>
+        <button type="button" class="end" id="replace">Replace file</button>
       </div>
-      <p id="rangeNote" class="small muted" style="margin:8px 0 0"></p>
-      <details style="margin-top:8px">
-        <summary class="small">Counting rules</summary>
-        <p class="small muted">A result is Not confirmed, never a pass, when more than 25% of the counted time has no usable value, or more than 25% of rows are unreadable or have no depth.</p>
-        <label class="check"><input type="checkbox" id="rotatingOnly" name="rotatingOnly">Skip non-rotating rows (surface RPM &lt; 5)</label>
-        <label class="check"><input type="checkbox" id="excludeFullScale" name="excludeFullScale">Exclude PowerDrive Orbit full-scale readings</label>
-        <div class="row" id="cutoffs"></div>
-        <div class="row" id="stickSourceRow" hidden><label class="field"><span>Stick/slip source</span><select id="stickSource" name="stickSource"></select></label></div>
-      </details>
-    </section>
-    <section class="panel" id="rangeError" role="alert" hidden></section>
-
-    <div id="computed">
-      <div id="board"></div>
-      <section class="panel" id="warnings"></section>
-    </div>
-
-    <section class="panel">
-      <details id="toolPanel">
-        <summary>Tools in the BHA and channel mapping</summary>
+      <p id="rangeNote" class="small muted" hidden></p>
+      <div class="drawer" id="toolPanel" role="region" aria-label="Tools in the BHA and channel mapping" hidden>
+        <h2>Tools in the BHA and channel mapping</h2>
         <div class="picker" id="toolList"></div>
         <form class="row" id="customForm">
           <label class="field"><span>Other tool without triaxial sensor (name)</span><input type="text" id="customName" name="customName" maxlength="40"></label>
           <button type="submit">Add tool</button>
         </form>
         <div id="toolConfig" style="margin-top:12px"></div>
-      </details>
-    </section>
-
-    <section class="panel" id="chartPanel">
-      <h2>Charts</h2>
-      <label class="field" style="max-width:620px"><span>Criterion shown</span><select id="critSelect" name="critSelect"></select></label>
-      <div class="charts" style="margin-top:12px">
-        <div>
-          <h3 id="depthTitle">Value against depth</h3>
-          <div class="legend" id="depthLegend"></div>
-          <div class="chart" id="depthChart"></div>
-          <p class="small muted" id="depthNote"></p>
-        </div>
-        <div>
-          <h3>Cumulative time / count against the limit</h3>
-          <p class="small muted" id="cumNote"></p>
-          <div class="chart" id="cumChart"></div>
-        </div>
       </div>
-      <details style="margin-top:12px"><summary class="small">Readings above threshold (table)</summary><div class="scroll" id="exceedTable"></div></details>
+      <div class="drawer" id="rulesPanel" role="region" aria-label="Counting rules" hidden>
+        <p class="small muted">A reading is held until the next one, at most the hold limit. A result is Not confirmed, never a pass, when more than 25% of the counted time has no usable value, or more than 25% of rows are unreadable or have no depth.</p>
+        <label class="check"><input type="checkbox" id="rotatingOnly" name="rotatingOnly">Skip non-rotating rows (surface RPM &lt; 5)</label>
+        <label class="check"><input type="checkbox" id="excludeFullScale" name="excludeFullScale">Exclude PowerDrive Orbit full-scale readings</label>
+        <div class="row" id="cutoffs"></div>
+        <div class="row" id="stickSourceRow" hidden><label class="field"><span>Stick/slip source</span><select id="stickSource" name="stickSource"></select></label></div>
+      </div>
+      <div class="facts" id="fileSummary"></div>
     </section>
+    <section class="panel" id="rangeError" role="alert" hidden></section>
+
+    <div id="computed">
+      <div id="work">
+        <div id="board"></div>
+        <section id="detail" aria-label="Selected measurement" tabindex="-1">
+          <button type="button" class="skiplink" id="backToRow">Back to the selected row</button>
+          <h2 id="detailTitle"></h2>
+          <p class="small muted" id="detailChannel"></p>
+          <div class="row" id="levelSwitch" role="group" aria-label="Level shown"></div>
+          <ul id="detailFacts"></ul>
+          <div id="charts">
+            <h3 id="depthTitle">Value against depth</h3>
+            <div class="legend" id="depthLegend"></div>
+            <div class="chart" id="depthChart"></div>
+            <p class="small muted" id="depthNote"></p>
+            <h3>Cumulative against the limit</h3>
+            <p class="small muted" id="cumNote"></p>
+            <div class="chart" id="cumChart"></div>
+            <details><summary>Readings above threshold (table)</summary><div class="scroll" id="exceedTable"></div></details>
+          </div>
+        </section>
+      </div>
+      <section class="panel" id="warnings"></section>
+    </div>
   </div>
 </main>
 <footer>
@@ -257,9 +351,17 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   /* ---------- state and persistence (settings only, never file data) ---------- */
 
   var STORE = 'snv-settings-v2';
+  // any map whose keys come from the user, a file or storage has no prototype ("constructor" is a legal tool name)
+  function dict() { return Object.create(null); }
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function keep(source, valid) {
+    var out = dict();
+    Object.keys(source).forEach(function (k) { if (valid(k, source[k])) out[k] = source[k]; });
+    return out;
+  }
   var state = { selected: [], groups: {}, sizes: {}, custom: [], cap: 300, rotatingOnly: true, excludeFullScale: true, fullScale: {} };
   // never carried to another file
-  var perFile = { mapping: {}, unselected: [] };
+  var perFile = { mapping: dict(), unselected: [] };
 
   function validCap(v) { return typeof v === 'number' && isFinite(v) && v >= 10 && v <= 3600; }
   function validCutoff(v) { return typeof v === 'number' && isFinite(v) && v > 0 && v <= 10000; }
@@ -274,17 +376,22 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   } catch (e) { /* storage unavailable: keep defaults */ }
   if (!validCap(state.cap)) state.cap = C.DEFAULTS.cap;
   state.cap = Math.round(state.cap);
-  Object.keys(state.fullScale).forEach(function (k) {
-    if (C.DEFAULTS.fullScale[k] === undefined || !validCutoff(state.fullScale[k])) delete state.fullScale[k];
+  state.fullScale = keep(state.fullScale, function (k, v) { return own(C.DEFAULTS.fullScale, k) && validCutoff(v); });
+  // the torsional group belongs to the IWOB only and is never stored
+  state.groups = keep(state.groups, function (k, v) { return typeof v === 'string' && v !== 'iwob' && own(C.GROUPS, v); });
+  state.sizes = keep(state.sizes, function (k, v) { return typeof v === 'string' && own(C.IWOB_BOUNDS, v); });
+  var ids = dict();
+  state.custom = state.custom.filter(function (t) {
+    if (!t || typeof t.id !== 'string' || !/^custom-[a-z0-9]+$/.test(t.id) || typeof t.name !== 'string' || ids[t.id]) return false;
+    return (ids[t.id] = true);
   });
-  Object.keys(state.groups).forEach(function (k) { if (!C.GROUPS[state.groups[k]]) delete state.groups[k]; });
-  Object.keys(state.sizes).forEach(function (k) { if (!C.IWOB_BOUNDS[state.sizes[k]]) delete state.sizes[k]; });
-  state.custom = state.custom.filter(function (t) { return t && typeof t.id === 'string' && /^custom-[a-z0-9]+$/.test(t.id) && typeof t.name === 'string'; });
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
 
-  var las = null, fileName = '', model = null, critId = null;
+  var las = null, fileName = '', model = null;
+  // the criterion shown in the detail; userPick is false while the page chooses it
+  var critId = null, userPick = false;
 
   /* ---------- formatting ---------- */
 
@@ -298,13 +405,25 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   function depthText(d) { return d === null || d === undefined || isNaN(d) ? '' : num(d) + ' ' + (las.depthUnit || ''); }
   function unitFor(c) { return c.unit === 'count' ? 'counts' : c.limit >= 12 * 3600 ? 'h' : 'min'; }
   function scaleFor(c) { return c.unit === 'count' ? 1 : c.limit >= 12 * 3600 ? 3600 : 60; }
+  /* a value shown against its limit: add decimals until a different value reads as different */
   function amount(c, v) {
     if (c.unit === 'count') return num(v);
-    var x = v / scaleFor(c), d = scaleFor(c) === 3600 ? 2 : 1;
-    // never let rounding make an overrun read as equal to the limit
-    if (v !== c.limit && x.toFixed(d) === (c.limit / scaleFor(c)).toFixed(d)) d += 2;
+    var x = v / scaleFor(c), limit = c.limit / scaleFor(c), d = scaleFor(c) === 3600 ? 2 : 1;
+    if (v !== c.limit && x.toFixed(d) === limit.toFixed(d)) {
+      d += 2;
+      while (d < 8 && x.toFixed(d) === limit.toFixed(d)) d++;
+    }
     return num(x, d);
   }
+  /* an overrun or a remainder: a nonzero one never reads as zero */
+  function margin(c, v) {
+    var d = scaleFor(c) === 3600 ? 2 : 1;
+    if (c.unit !== 'count' && v > 0 && Number((v / scaleFor(c)).toFixed(d)) === 0) return 'less than ' + (d === 2 ? '0.01' : '0.1');
+    return amount(c, v);
+  }
+  function unitAt(c, v) { return c.unit === 'count' && v === 1 ? 'count' : unitFor(c); }
+  function minutes(seconds) { return seconds > 0 && Number((seconds / 60).toFixed(1)) === 0 ? 'less than 0.1' : num(seconds / 60, 1); }
+  function readings(n) { return num(n) + (n === 1 ? ' reading' : ' readings'); }
   function limitText(c) { return num(c.limit / scaleFor(c)) + ' ' + unitFor(c); }
 
   var STATUS = {
@@ -340,16 +459,6 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     tip.style.top = (y - h - 10 < 4 ? y + 16 : y - h - 10) + 'px';
   }
   function hideTip() { tip.hidden = true; }
-  function tipFor(node, text) {
-    node.setAttribute('tabindex', '0');
-    node.setAttribute('aria-label', text);
-    function at(e) { showTip(text, e.clientX, e.clientY); }
-    node.addEventListener('pointermove', at);
-    node.addEventListener('pointerdown', at);
-    node.addEventListener('pointerleave', hideTip);
-    node.addEventListener('focus', function () { var r = node.getBoundingClientRect(); showTip(text, r.left + r.width / 2, r.top); });
-    node.addEventListener('blur', hideTip);
-  }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
   window.addEventListener('scroll', hideTip, { passive: true });
 
@@ -357,7 +466,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
 
   function load(file) {
     if (!file) return;
-    $('busy').textContent = ' Reading file…';
+    $('busy').textContent = 'Reading file…';
     $('error').hidden = true;
     var reader = new FileReader();
     reader.onerror = function () { fail('Could not read the file. Choose it again.'); };
@@ -383,7 +492,8 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     $('verdict').hidden = true;
     $('settingsNote').hidden = true;
     clear($('fileSummary'));
-    $('drop').classList.remove('compact');
+    $('drop').hidden = false;
+    document.body.classList.remove('loaded');
     $('busy').textContent = '';
     $('error').textContent = message;
     $('error').hidden = false;
@@ -396,9 +506,10 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   }
 
   function onLoaded() {
-    perFile = { mapping: {}, unselected: [] };
+    perFile = { mapping: dict(), unselected: [] };
     selectDetected();
     critId = null;
+    userPick = false;
     resetDepth();
     $('from').disabled = $('to').disabled = $('resetDepth').disabled = !las.depth;
     $('fromLabel').textContent = 'Depth from' + (las.depthUnit ? ' (' + las.depthUnit + ')' : '');
@@ -406,26 +517,22 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     renderFileSummary();
     renderStickSource();
     $('results').hidden = false;
-    $('drop').classList.add('compact');
+    $('drop').hidden = true;
+    document.body.classList.add('loaded');
     renderTools();
     recompute();
   }
 
   function renderFileSummary() {
     var box = clear($('fileSummary'));
-    function item(k, v) { return el('div', null, el('dt', { text: k }), el('dd', { text: v })); }
-    box.appendChild(el('dl', null,
-      item('File', fileName),
-      item('Well', las.well.WELL || 'not stated'),
-      item('Time span', fmtTime(las.t[0]) + ' to ' + fmtTime(las.t[las.n - 1])),
-      item('Depth', las.depth ? num(las.depthMin) + '–' + depthText(las.depthMax) : 'no channel'),
-      item('Rows', num(las.n))));
+    var facts = [fileName, 'well ' + (las.well.WELL || 'not stated'), fmtTime(las.t[0]) + ' to ' + fmtTime(las.t[las.n - 1]),
+      las.depth ? 'depth ' + num(las.depthMin) + '–' + depthText(las.depthMax) : 'no depth channel', num(las.n) + ' rows'];
     var chips = el('div', { class: 'chips' });
     las.curves.forEach(function (c) {
       if (/^TIME/.test(c.mnem)) return;
-      chips.appendChild(el('span', { class: 'chip', text: c.mnem + (c.tool ? ' · ' + c.tool : '') }));
+      chips.appendChild(el('span', { class: 'chip', text: c.mnem + (c.tool ? ' (' + c.tool + ')' : '') }));
     });
-    box.appendChild(el('details', null, el('summary', { class: 'small', text: 'Channels found (' + chips.childNodes.length + ')' }), chips));
+    box.appendChild(el('details', { class: 'quiet' }, el('summary', { text: facts.join(', ') + '. Channels found (' + chips.childNodes.length + ')' }), chips));
   }
 
   /* ---------- settings ---------- */
@@ -448,6 +555,15 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   function later() { clearTimeout(timer); timer = setTimeout(recompute, 200); }
 
   $('pick').addEventListener('click', function () { $('file').click(); });
+  $('replace').addEventListener('click', function () { $('file').click(); });
+  [['toolsButton', 'toolPanel'], ['rulesButton', 'rulesPanel']].forEach(function (pair, i, all) {
+    $(pair[0]).addEventListener('click', function () {
+      var open = $(pair[1]).hidden;
+      all.forEach(function (p) { $(p[1]).hidden = true; $(p[0]).setAttribute('aria-expanded', 'false'); });
+      $(pair[1]).hidden = !open;
+      this.setAttribute('aria-expanded', String(open));
+    });
+  });
   $('file').addEventListener('change', function () { load(this.files[0]); this.value = ''; });
   ['dragenter', 'dragover'].forEach(function (n) {
     document.addEventListener(n, function (e) { e.preventDefault(); document.body.classList.add('dragging'); });
@@ -496,7 +612,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       .concat(state.custom.map(function (t) { return { id: t.id, name: t.name, custom: true }; }));
   }
   function toolConfig(id) {
-    var t = { id: id, group: state.groups[id], mapping: perFile.mapping[id] || {}, size: state.sizes[id] };
+    var t = { id: id, group: state.groups[id], mapping: perFile.mapping[id] || dict(), size: state.sizes[id] };
     state.custom.forEach(function (c) { if (c.id === id) t.name = c.name; });
     return t;
   }
@@ -531,7 +647,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
         if (!d) return '–';
         if (d.type === 'counter') return num(d.limit) + ' counts (Medium from ' + num(d.mediumMark) + ')';
         var lim = d.type === 'count' ? d.limit + ' counts' : d.limit >= 3600 ? d.limit / 3600 + ' h' : d.limit / 60 + ' min';
-        return '>' + d.threshold + ' ' + m.unit + ' · ' + lim;
+        return '>' + d.threshold + ' ' + m.unit + ', ' + lim;
       }
       body.appendChild(el('tr', null, el('th', { scope: 'row', text: m.label }), el('td', { text: cell(m.M) }), el('td', { text: cell(m.H) })));
     });
@@ -549,6 +665,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       list.appendChild(el('label', { class: 'check' }, box, el('span', { text: t.name + (detected.indexOf(t.id) >= 0 ? ' (in file)' : '') })));
     });
 
+    $('toolsButton').textContent = 'Tools: ' + selectedIds().length + ' selected';
     var wrap = clear($('toolConfig'));
     selectedIds().forEach(function (id) {
       var meta = allTools().filter(function (t) { return t.id === id; })[0];
@@ -582,7 +699,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
           });
           sel.value = current === '' ? 'none' : current && las.data[current] ? 'k:' + current : 'auto';
           sel.addEventListener('change', function () {
-            var m = perFile.mapping[id] || (perFile.mapping[id] = {});
+            var m = perFile.mapping[id] || (perFile.mapping[id] = dict());
             if (this.value === 'auto') delete m[slot];
             else m[slot] = this.value === 'none' ? '' : this.value.slice(2);
             recompute();
@@ -628,9 +745,10 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     hideTip();
     var o = options(), bad = las.depth && o.from !== null && o.to !== null && o.from > o.to;
     $('rangeError').hidden = !bad;
-    $('computed').hidden = $('chartPanel').hidden = !!bad;
+    $('computed').hidden = !!bad;
     $('verdict').hidden = !!bad;
     $('rangeNote').textContent = !las.depth ? 'This file has no DEPTH channel: the whole file is computed and the depth filter is off.' : '';
+    $('rangeNote').hidden = !!las.depth;
     renderSettingsNote();
     if (bad) {
       model = null;
@@ -640,17 +758,17 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     model = compute(o);
     model.opts = o;
     model.altCap = o.cap === 140 ? 300 : 140;
-    var alt = compute(options(model.altCap)), altById = {};
+    var alt = compute(options(model.altCap)), altById = dict();
     flat(alt).forEach(function (x) { altById[x.c.id] = x.c; });
     model.altById = altById;
     model.unchecked = C.uncheckedChannels(las, model.tools);
     // other stick/slip sources are not evaluated, so they count as unchecked too
     las.curves.forEach(function (c) { if (c.mnem === 'STICKRATIO' && c.key !== model.stick.channels.ratio) model.unchecked.push(c.key); });
+    model.notes = collectNotes();
     renderVerdict();
     renderBoard();
     renderWarnings();
-    renderCritSelect();
-    renderCharts();
+    showDetail();
   }
 
   function flips(c) {
@@ -700,9 +818,9 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   }
 
   function resetSettings() {
-    state.groups = {}; state.sizes = {}; state.fullScale = {};
+    state.groups = dict(); state.sizes = dict(); state.fullScale = dict();
     state.cap = C.DEFAULTS.cap; state.rotatingOnly = true; state.excludeFullScale = true;
-    perFile = { mapping: {}, unselected: [] };
+    perFile = { mapping: dict(), unselected: [] };
     selectDetected();
     save();
     $('cap').value = state.cap;
@@ -711,15 +829,70 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     if ($('stickSource').options.length) $('stickSource').selectedIndex = 0;
     renderTools();
     recompute();
-    $('pick').focus();
+    $('replace').focus();
   }
 
-  /* ---------- verdict and board ---------- */
+  /* ---------- verdict ---------- */
 
   function items() {
-    return [{ name: 'Stick/slip', status: model.stick.status, id: 'card-stick' }].concat(model.tools.map(function (t, i) {
-      return { name: t.name, status: t.status, incomplete: t.incomplete, id: 'card-' + i };
+    return [{ name: 'Stick/slip', status: model.stick.status, criteria: model.stick.criteria, id: 'card-stick' }].concat(model.tools.map(function (t, i) {
+      return { name: t.name, status: t.status, incomplete: t.incomplete, criteria: t.criteria, tool: t, id: 'card-' + i };
     }));
+  }
+
+  function measureName(c) { return c.slot === 'stick' ? 'Stick %' : c.label; }
+  // status severity first, then share of the limit
+  var SEVERITY = { out: 0, unconfirmed: 1, near: 2, unassessable: 3, incomplete: 3, nodata: 3, ok: 4, info: 5 };
+  function worse(a, b) { return SEVERITY[a.status] - SEVERITY[b.status] || b.percent - a.percent; }
+  function worst(list) { return list.slice().sort(worse)[0]; }
+
+  /* Every other result in the item that is not a pass, never counting the named one again.
+   * Missing channels are listed separately by the caller. */
+  function others(x, named) {
+    function rest(status) { return x.criteria.filter(function (k) { return k !== named && k.status === status; }); }
+    var parts = [], out = rest('out'), near = rest('near'), unconfirmed = rest('unconfirmed'), unassessable = rest('unassessable');
+    if (out.length) parts.push('+' + out.length + ' more over limit');
+    if (near.length) {
+      if (named && named.status === 'unconfirmed') {
+        // a Not confirmed line would otherwise hide how close the confirmed result is
+        var n = worst(near);
+        parts.push(measureName(n) + ' (' + levelName(n) + ') near limit, ' + margin(n, n.remaining) + ' ' + unitAt(n, n.remaining) + ' left');
+        near = near.filter(function (k) { return k !== n; });
+      }
+      if (near.length) parts.push('+' + near.length + ' more near limit');
+    }
+    if (unconfirmed.length) parts.push(named && named.status === 'unconfirmed' ? '+' + unconfirmed.length + ' more not confirmed' : 'other results not confirmed');
+    if (unassessable.length) {
+      var names = [];
+      unassessable.forEach(function (k) { if (names.indexOf(measureName(k)) < 0) names.push(measureName(k)); });
+      parts.push(names.join(', ') + ' not assessable');
+    }
+    if (rest('incomplete').length && named && named.status !== 'incomplete') parts.push('other results not fully classified');
+    return parts.map(function (p) { return ', ' + p; }).join('');
+  }
+
+  /* A few words saying why an item has its status, and the criterion they name, if any. */
+  function headline(x) {
+    var same = x.criteria.filter(function (k) { return k.status === x.status; }), c = worst(same), text = '';
+    if (x.status === 'out') {
+      text = measureName(c) + ' (' + levelName(c) + ') ' + margin(c, c.over) + ' ' + unitAt(c, c.over) + ' over';
+    } else if (x.status === 'near') {
+      text = measureName(c) + ' (' + levelName(c) + ') ' + margin(c, c.remaining) + ' ' + unitAt(c, c.remaining) + ' left';
+    } else if (x.status === 'unconfirmed') {
+      var why = x.name === 'Stick/slip' && model.stick.scaleSuspect ? 'STICKRATIO scale doubtful'
+        : c.reason ? (/counter reads/.test(c.reason) ? 'counter already above limit' : 'too little usable data')
+        : c.unexcluded ? 'full-scale readings excluded' : 'readings could change it';
+      text = measureName(c) + ' (' + levelName(c) + '): ' + why;
+    } else if (x.status === 'unassessable') text = measureName(c) + ' (' + levelName(c) + '): threshold above full scale';
+    else if (x.status === 'nodata') text = x.tool && x.tool.group === 'iwob' ? 'no torsional data' : 'no usable data, not a pass';
+    else if (x.status === 'info') text = 'information only, no pass/fail';
+    else if (x.status === 'incomplete' && !x.tool) {
+      c = x.criteria.slice().sort(function (a, b) { return (b.unclassifiedSeconds || 0) - (a.unclassifiedSeconds || 0); })[0];
+      text = minutes(c.unclassifiedSeconds || 0) + ' min not classified (no CRPM)';
+    } else if (x.status === 'ok') text = 'computed values below 80% of limit';
+    text += others(x, c);
+    if (x.incomplete && x.tool && x.status !== 'nodata') text += (text ? ', ' : '') + 'missing ' + x.tool.missing.join(', ');
+    return { text: text, crit: c };
   }
 
   function renderVerdict() {
@@ -732,30 +905,35 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       head = 'OUT OF SPEC: ' + n + (n === 1 ? ' item' : ' items');
       sub = names('out').indexOf('Stick/slip') >= 0 ? 'Stick/slip is over its limit, which affects every tool in the BHA.' : 'A limit has been exceeded.';
     } else if (overall === 'near') { head = 'Near limit'; sub = '80% or more of a limit is used: ' + names('near').join(', ') + '.'; }
-    else if (overall === 'ok') { head = 'In spec'; sub = 'Every criterion of the selected tools has data and is below 80% of its limit.'; }
+    else if (overall === 'ok') { head = 'In spec'; sub = 'Every criterion of the selected tools has data, and each computed value is below 80% of its limit.'; }
     else {
       head = 'Not confirmed';
       mark = 'unconfirmed';
       sub = !judged.length ? 'No tool with a pass/fail limit is selected.'
         : overall === 'unconfirmed' ? 'Excluded, missing or doubtful readings could change a result, so this cannot be called a pass.'
-        : 'Nothing is shown over limit, but data is missing or cannot be assessed, so this cannot be called a pass.';
+        : 'Data is missing or cannot be assessed, so this cannot be called a pass.';
     }
     var partial = list.filter(function (x) { return x.incomplete || x.status === 'nodata'; });
     if (partial.length && (overall === 'out' || overall === 'near')) sub += ' Data is incomplete for ' + partial.length + (partial.length === 1 ? ' item.' : ' items.');
+    // a near result must be said even when something worse sets the headline
+    if (overall === 'out' || overall === 'unconfirmed') {
+      var close = list.filter(function (x) { return x.criteria.some(function (k) { return k.status === 'near'; }); }).map(function (x) { return x.name; });
+      if (close.length) sub += ' Near limit: ' + close.join(', ') + '.';
+    }
     var fragile = flat(model).some(function (x) { return flips(x.c) || closeToLine(x.c); });
 
-    var chips = el('ul');
+    var ul = el('ul', { class: 'items' });
     list.forEach(function (x) {
-      chips.appendChild(el('li', null, el('button', { type: 'button', class: 'link', onclick: function () {
-        var card = $(x.id); if (card) { card.scrollIntoView({ block: 'start' }); card.focus(); }
-      } }, badge(x.status), ' ' + x.name)));
+      var h = headline(x);
+      ul.appendChild(el('li', null, el('button', { type: 'button', onclick: function () { goTo(x, h.crit); } },
+        badge(x.status), el('span', null, el('b', { text: x.name }), ' ' + h.text))));
     });
     var extra = [];
     if (model.unchecked.length) extra.push('Not checked (no selected tool evaluates these): ' + model.unchecked.map(channelName).join(', '));
     model.tools.forEach(function (t) {
-      if (t.group === 'iwob' && t.highSeconds > 0) extra.push(t.name + ': ' + num(t.highSeconds / 60, 1) + ' min in High or Severe torsional vibration');
+      if (t.group === 'iwob' && t.highSeconds > 0) extra.push(t.name + ': ' + minutes(t.highSeconds) + ' min in High or Severe torsional vibration');
     });
-    var reasons = {}, order = [];
+    var reasons = dict(), order = [];
     flat(model).forEach(function (x) {
       if (!x.c.reason) return;
       if (!reasons[x.c.reason]) { reasons[x.c.reason] = []; order.push(x.c.reason); }
@@ -763,10 +941,11 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       if (reasons[x.c.reason].indexOf(who) < 0) reasons[x.c.reason].push(who);
     });
     order.forEach(function (r) { extra.push('Cannot be a pass, ' + r + ': ' + reasons[r].join(', ')); });
-    var stoppedOn = {};
-    flat(model).forEach(function (x) { if (x.c.stoppedAbove) stoppedOn[x.c.key] = Math.max(stoppedOn[x.c.key] || 0, x.c.stoppedAbove); });
-    var stoppedKeys = Object.keys(stoppedOn);
+    var stoppedOn = stoppedByChannel(), stoppedKeys = Object.keys(stoppedOn);
     if (stoppedKeys.length) extra.push('Readings above a threshold not counted because surface RPM < 5 (check if sliding with a motor): ' + stoppedKeys.map(function (k) { return num(stoppedOn[k]) + ' on ' + channelName(k); }).join(', '));
+    if (model.notes.owners.length || model.notes.topics.length) {
+      extra.push((fragile ? 'Some results are close to the line or change with the hold limit. ' : '') + 'See "Could change a result" below for what may be higher or was not checked.');
+    }
     var o = model.opts;
     var scope = las.depth ? 'Depth ' + (o.from !== null ? num(o.from) : 'start') + '–' + (o.to !== null ? num(o.to) : 'end') + (las.depthUnit ? ' ' + las.depthUnit : '') : 'Whole file';
     var box = clear($('verdict'));
@@ -775,99 +954,240 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       el('div', { class: 'text' },
         el('p', { class: 'big', text: head }),
         el('p', { text: sub }),
-        chips,
-        extraBlock(extra),
-        fragile ? el('p', { style: 'margin-top:8px', text: '⚠ Some results are close to the line or change with the hold limit. See Warnings.' }) : null,
+        ul,
+        extra.map(function (t) { return el('p', { class: 'caveat', text: '⚠ ' + t }); }).reduce(function (d, p) { d.appendChild(p); return d; }, el('div')),
         el('p', { class: 'small muted', text: scope + '. Readings held at most ' + o.cap + ' s.' }))));
   }
 
-  function extraBlock(lines) {
-    if (!lines.length) return null;
-    var box = el('div', { style: 'margin-top:8px; overflow-wrap:anywhere' });
-    lines.forEach(function (t) { box.appendChild(el('p', { text: '⚠ ' + t })); });
-    return box;
+  function stoppedByChannel() {
+    var out = dict();
+    // the lowest threshold of a channel gives the largest count
+    flat(model).forEach(function (x) { if (x.c.stoppedAbove) out[x.c.key] = Math.max(out[x.c.key] || 0, x.c.stoppedAbove); });
+    return out;
   }
 
-  function barFor(c, title) {
-    var max = Math.max(c.used, c.limit), pct = function (v) { return (100 * v / max) + '%'; };
-    var s = svg('svg', { class: 'bar s-' + c.status, role: 'img' },
-      svg('rect', { class: 'track', x: 0, y: 4, width: '100%', height: 14, rx: 2 }),
-      c.used > 0 ? svg('rect', { class: 'fill', x: 0, y: 4, width: pct(c.used), height: 14, rx: 2 }) : null,
-      svg('line', { class: 'near', x1: pct(c.limit * 0.8), x2: pct(c.limit * 0.8), y1: 4, y2: 18 }),
-      svg('line', { class: 'lim', x1: pct(c.limit), x2: pct(c.limit), y1: 0, y2: 22 }));
-    tipFor(s, title + '\n' + (c.status === 'unassessable' ? 'Cannot be assessed, limit ' + limitText(c) : c.hasData ? amount(c, c.used) + ' / ' + limitText(c) + ' (' + num(c.percent) + '%)' : 'No data') + '\n' + STATUS[c.status].label + '\nSolid line = limit, dashed = 80%');
-    return s;
+  /* ---------- limit board ---------- */
+
+  var rows = [], wide = window.matchMedia('(min-width: 1100px)');
+  // keyboard shortcut from the selected row to its detail, placed right after that row
+  var jump = el('button', { type: 'button', class: 'skiplink', id: 'toDetail', text: 'Go to the detail of this row' });
+  jump.addEventListener('click', function () { $('detail').focus(); $('detail').scrollIntoView({ block: 'nearest' }); });
+  $('backToRow').addEventListener('click', function () {
+    var on = $('board').querySelector('.mrow[aria-pressed=true]');
+    if (on) { on.focus(); on.scrollIntoView({ block: 'nearest' }); }
+  });
+
+  function restText(c) {
+    if (!c.hasData) return 'Limit ' + limitText(c);
+    if (c.status === 'unassessable') return 'Remaining unknown';
+    var rest = c.over > 0
+      ? 'Over by ' + margin(c, c.over) + ' ' + unitAt(c, c.over) + ' (0 left)'
+      : margin(c, c.remaining) + ' ' + unitAt(c, c.remaining) + ' left' + (c.status === 'unconfirmed' ? ' (unconfirmed)' : '');
+    return rest + ', ' + num(c.percent) + '% used';
   }
 
-  function critRow(c, owner) {
-    var title = owner + ': ' + critTitle(c);
-    var fig = el('div', { class: 'fig' });
-    if (!c.hasData) {
-      fig.appendChild(el('span', { text: 'No data' }));
-      fig.appendChild(el('small', { text: 'Limit ' + limitText(c) }));
-    } else {
-      fig.appendChild(el('span', { text: amount(c, c.used) + ' / ' + limitText(c) }));
-      var rest = c.over > 0
-        ? 'Over by ' + amount(c, c.over) + ' ' + unitFor(c) + ' (0 left)'
-        : amount(c, c.remaining) + ' ' + unitFor(c) + ' left' + (c.status === 'unconfirmed' ? ' (unconfirmed)' : '');
-      fig.appendChild(el('small', { text: c.status === 'unassessable' ? 'Remaining unknown' : rest + ', ' + num(c.percent) + '% used' }));
-    }
-    var notes = [];
-    if (c.cross) notes.push('First over ' + fmtTime(c.cross.t) + (c.cross.depth === null || isNaN(c.cross.depth) ? '' : ' at ' + depthText(c.cross.depth)));
-    if (c.type === 'counter') {
-      if (c.lastValue !== null && c.lastValue !== undefined) notes.push('Last counter value ' + num(c.lastValue));
-      if (c.used >= c.mediumMark && c.status !== 'out') notes.push('In the Medium risk band (≥' + num(c.mediumMark) + ')');
-    }
-    if (c.unclassifiedSeconds > 0) notes.push(num(c.unclassifiedSeconds / 60, 1) + ' min could not be classified (no CRPM)');
-    var a = flips(c);
-    if (a) notes.push('⚠ With a ' + model.altCap + ' s hold limit: ' + amount(c, a.used) + ' ' + unitFor(c) + ', ' + STATUS[a.status].label);
-    else if (closeToLine(c)) notes.push('⚠ Within 5% of the limit');
-    if (c.reason) notes.push('Cannot be a pass: ' + c.reason);
-    if (c.status === 'unassessable') {
-      notes.push('The full-scale value is at or below this threshold, so it cannot be assessed' + (c.excluded ? ' (' + num(c.excluded) + ' full-scale readings excluded)' : ''));
-    } else if (c.unexcluded) {
-      notes.push(num(c.excluded) + ' full-scale readings excluded: ' + amount(c, c.used) + ' ' + unitFor(c) + '. Without the exclusion: ' + amount(c, c.unexcluded.used) + ' ' + unitFor(c) + ' (' + STATUS[c.unexcluded.status].label + ')');
-    }
-    return el('div', { class: 'crit' },
-      el('div', { class: 'name' },
-        el('button', { type: 'button', class: 'link', title: 'Show in charts', text: critTitle(c), onclick: function () {
-          critId = c.id; $('critSelect').value = c.id; renderCharts(); $('chartPanel').scrollIntoView();
-        } }),
-        el('div', null, badge(c.status))),
-      barFor(c, title),
-      fig,
-      notes.length ? el('div', { class: 'note', text: notes.join('. ') }) : null);
+  /* phone rows: just what is left or over; the full sentence is in the detail */
+  function restShort(c) {
+    if (!c.hasData) return 'Limit ' + limitText(c);
+    if (c.status === 'unassessable') return 'Remaining unknown';
+    return c.over > 0 ? margin(c, c.over) + ' ' + unitAt(c, c.over) + ' over'
+      : margin(c, c.remaining) + ' ' + unitAt(c, c.remaining) + ' left' + (c.status === 'unconfirmed' ? ' (unconfirmed)' : '');
+  }
+
+  function thresholdText(group) {
+    var c = group[0];
+    if (c.slot === 'stick') return 'threshold by CRPM';
+    if (c.type === 'counter') return 'Medium from ' + num(c.mediumMark);
+    return 'above ' + group.map(function (k) { return k.threshold; }).join(' / ') + ' ' + c.thresholdUnit;
+  }
+
+  function barFor(c) {
+    // fixed scale for the whole board: 150% of limit is the full width
+    var share = c.hasData ? Math.min(c.used / c.limit, 1.5) / 1.5 : 0;
+    var fill = el('span', { class: 'fill' });
+    fill.style.width = (100 * share) + '%';
+    return el('span', { class: 'bar s-' + c.status, 'aria-hidden': 'true' }, el('span', { class: 'track' }), share > 0 ? fill : null,
+      el('span', { class: 'near' }), el('span', { class: 'lim' }), c.hasData && c.used > 1.5 * c.limit ? el('span', { class: 'capped' }) : null);
+  }
+
+  function cellFor(c, owner) {
+    var flag = flips(c) ? '⚠ changes at a ' + model.altCap + ' s hold limit' : closeToLine(c) ? '⚠ within 5% of the limit'
+      : c.reason ? '⚠ cannot be a pass' : '';
+    return el('span', { class: 'cell', 'data-owner': owner, 'data-title': critTitle(c) },
+      el('span', { class: 'lvl' }, levelName(c), el('small', { text: c.type === 'counter' || c.slot === 'stick' ? '' : '>' + c.threshold })),
+      badge(c.status),
+      el('span', { class: 'val', text: c.hasData ? amount(c, c.used) + ' / ' + limitText(c) : 'No data' }),
+      barFor(c),
+      el('span', { class: 'rest restText', text: restText(c) }),
+      el('span', { class: 'rest restShort', text: restShort(c) }),
+      flag ? el('span', { class: 'flag', text: flag }) : null);
+  }
+
+  function rowFor(group, owner) {
+    var first = group[0];
+    var status = C.overall(group.map(function (c) { return c.status; }));
+    var button = el('button', { type: 'button', class: 'mrow s-' + status, 'aria-pressed': 'false', 'aria-controls': 'detail' },
+      el('span', { class: 'mname' }, measureName(first), el('small', { text: first.key ? channelName(first.key) : 'no channel' }), el('small', { class: 'thr', text: thresholdText(group) })));
+    ['M', 'H'].forEach(function (level) {
+      var c = group.filter(function (k) { return k.level === level; })[0];
+      button.appendChild(c ? cellFor(c, owner) : el('span', { class: 'cell' }, el('span', { class: 'rest', text: 'No ' + (level === 'M' ? 'Medium' : 'High') + ' limit' })));
+    });
+    var row = { button: button, owner: owner, criteria: group };
+    button.addEventListener('click', function () {
+      var has = group.some(function (c) { return c.id === critId; });
+      if (!has) critId = worst(group).id;
+      userPick = true;
+      showDetail();
+      // the detail opens under the row: keep the tapped row on screen
+      if (!wide.matches && button.getBoundingClientRect().top < 0) button.scrollIntoView({ block: 'start' });
+    });
+    rows.push(row);
+    return button;
+  }
+
+  /* Criteria of one owner grouped by measurement channel, keeping their order. */
+  function measurements(criteria) {
+    var order = [], by = dict();
+    criteria.forEach(function (c) {
+      var k = c.slot + ':' + (c.key || '');
+      if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push(c);
+    });
+    return order.map(function (k) { return by[k]; });
+  }
+
+  function addMeasurements(section, criteria, owner) {
+    var empty = [];
+    measurements(criteria).forEach(function (group) {
+      var bare = group.every(function (c) { return c.status === 'nodata' && !c.reason && !c.unexcluded; });
+      if (bare) empty.push(group); else section.appendChild(rowFor(group, owner));
+    });
+    if (!empty.length) return false;
+    var line = el('div', { class: 'nodata' }, badge('nodata'), ' ');
+    line.appendChild(document.createTextNode('No data: ' + empty.map(function (g) {
+      return measureName(g[0]) + (g[0].key ? ' ' + channelName(g[0].key) : '') + ' (limit ' + g.map(limitText).join(' / ') + ')';
+    }).join(', ')));
+    line.setAttribute('data-empty', JSON.stringify(empty.reduce(function (all, g) {
+      return all.concat(g.map(function (c) { return { owner: owner, title: critTitle(c), rest: restText(c) }; }));
+    }, [])));
+    section.appendChild(line);
+    return true;
   }
 
   function renderBoard() {
-    var board = clear($('board'));
+    var board = $('board');
+    // the detail may sit inside the board: take it out before clearing
+    $('work').appendChild($('detail'));
+    clear(board);
+    rows = [];
+    board.appendChild(el('div', { class: 'scale' }, el('span', { text: 'One scale: solid line is the limit, dashed 80%, overrun zone to 150%, arrow beyond.' })));
+    board.appendChild(el('div', { class: 'cols', 'aria-hidden': 'true' }, el('span', { text: 'Measurement' }), el('span', { text: 'Medium' }), el('span', { text: 'High' })));
     var s = model.stick;
-    var card = el('section', { class: 'tool s-' + s.status, id: 'card-stick', tabindex: '-1' },
-      el('div', { class: 'head' }, badge(s.status), el('h2', { style: 'margin:0', text: 'Stick/slip' }),
-        el('span', { class: 'muted', text: 'Applies to every tool in the BHA. ' + (s.channels.ratio ? channelName(s.channels.ratio) : 'No STICKRATIO channel') })),
-      el('p', { class: 'small muted', text: 'Thresholds by CRPM (Medium / High): below 100 = 100 / 150%, 100–200 = 75 / 125%, above 200 = 50 / 100%.' }));
-    if (s.scaleSuspect) card.appendChild(el('p', { class: 'small', text: '⚠ STICKRATIO is about 100 times smaller than STICK / (2 × CRPM). It looks like a fraction, not a percentage, so this cannot be confirmed.' }));
-    s.criteria.forEach(function (c) { card.appendChild(critRow(c, 'Stick/slip')); });
-    board.appendChild(card);
+    var stick = el('section', { class: 'group', id: 'card-stick', tabindex: '-1' },
+      el('div', { class: 'ghead' }, badge(s.status), el('h2', { text: 'Stick/slip' }), el('span', { class: 'small muted', text: 'applies to every tool in the BHA' })));
+    if (s.scaleSuspect) stick.appendChild(el('p', { class: 'gnote', text: '⚠ STICKRATIO is about 100 times smaller than STICK / (2 × CRPM). It looks like a fraction, not a percentage, so this cannot be confirmed.' }));
+    addMeasurements(stick, s.criteria, 'Stick/slip');
+    board.appendChild(stick);
 
     model.tools.forEach(function (t, i) {
-      var sec = el('section', { class: 'tool s-' + t.status, id: 'card-' + i, tabindex: '-1' },
-        el('div', { class: 'head' }, badge(t.status), el('h2', { style: 'margin:0', text: t.name }),
-          el('span', { class: 'muted', text: C.GROUPS[t.group].label + (t.group === 'iwob' ? ', ' + t.size + ' in' : '') })));
-      if (s.status === 'out') sec.appendChild(el('p', { class: 'small', text: '✕ BHA stick/slip is also over its limit.' }));
+      var sec = el('section', { class: 'group', id: 'card-' + i, tabindex: '-1' },
+        el('div', { class: 'ghead' }, badge(t.status), el('h2', { text: t.name }),
+          el('span', { class: 'small muted' }, C.GROUPS[t.group].label + (t.group === 'iwob' ? ', ' + t.size + ' in' : ''),
+            s.status === 'out' ? el('span', { class: 'also', text: ', BHA stick/slip is also over its limit' }) : null,
+            s.status === 'out' ? el('span', { class: 'alsoShort', text: '. Stick/slip out' }) : null)));
       if (t.group === 'iwob') sec.appendChild(iwobTable(t));
       else {
-        if (t.incomplete) sec.appendChild(el('p', { class: 'small', text: 'Incomplete. Missing: ' + t.missing.join(', ') }));
-        t.criteria.forEach(function (c) { sec.appendChild(critRow(c, t.name)); });
+        // the No data line already names what is missing; otherwise say it here
+        if (!addMeasurements(sec, t.criteria, t.name) && t.incomplete) sec.appendChild(el('p', { class: 'gnote', text: 'Incomplete. Missing: ' + t.missing.join(', ') }));
       }
       if (t.info.length) {
-        sec.appendChild(el('p', { class: 'small muted', style: 'margin:8px 0 0', text: 'For information (no matching guideline limit): ' + t.info.map(function (x) {
+        sec.appendChild(el('p', { class: 'gnote', text: 'For information (no matching guideline limit): ' + t.info.map(function (x) {
           return channelName(x.key) + ' max ' + (x.max === null ? '–' : num(x.max, x.max % 1 ? 1 : 0)) + ' (' + num(x.n) + ' readings)';
         }).join(', ') }));
       }
       board.appendChild(sec);
     });
   }
+
+  function rowOf(id) {
+    return rows.filter(function (r) { return r.criteria.some(function (c) { return c.id === id; }); })[0];
+  }
+
+  /* A verdict line opens the criterion it names; one that names none opens the item's worst. */
+  function goTo(x, crit) {
+    var c = crit && rowOf(crit.id) && crit.key ? crit : worst(x.criteria.filter(function (k) { return k.key && rowOf(k.id); }));
+    if (c) {
+      critId = c.id;
+      userPick = true;
+      showDetail();
+      var row = rowOf(c.id);
+      row.button.scrollIntoView({ block: 'start' });
+      row.button.focus();
+    } else if ($(x.id)) { $(x.id).scrollIntoView({ block: 'start' }); $(x.id).focus(); }
+  }
+
+  /* ---------- detail of the selected row ---------- */
+
+  function facts(c) {
+    var notes = [];
+    notes.push(c.slot === 'stick' ? 'Thresholds by CRPM (Medium / High): below 100 = 100 / 150%, 100–200 = 75 / 125%, above 200 = 50 / 100%' : c.type === 'counter' ? 'Counter limit ' + limitText(c) + ', Medium from ' + num(c.mediumMark) : 'Threshold > ' + c.threshold + ' ' + c.thresholdUnit + ', limit ' + limitText(c));
+    if (c.hasData) notes.push(amount(c, c.used) + ' / ' + limitText(c) + '. ' + restText(c));
+    if (c.cross) notes.push('First over ' + fmtTime(c.cross.t) + (c.cross.depth === null || isNaN(c.cross.depth) ? '' : ' at ' + depthText(c.cross.depth)));
+    if (c.type === 'counter') {
+      if (c.lastValue !== null && c.lastValue !== undefined) notes.push('Last counter value ' + num(c.lastValue));
+      if (c.used >= c.mediumMark && c.status !== 'out') notes.push('In the Medium risk band (≥' + num(c.mediumMark) + ')');
+    }
+    if (c.unclassifiedSeconds > 0) notes.push(minutes(c.unclassifiedSeconds) + ' min could not be classified (no CRPM)');
+    var alt = model.altById[c.id], a = flips(c);
+    if (a) notes.push('⚠ With a ' + model.altCap + ' s hold limit: ' + amount(c, a.used) + ' ' + unitAt(c, a.used) + ', ' + STATUS[a.status].label);
+    else {
+      if (closeToLine(c)) notes.push('⚠ Within 5% of the limit');
+      if (alt && c.hasData) notes.push('With a ' + model.altCap + ' s hold limit: ' + amount(c, alt.used) + ' ' + unitAt(c, alt.used) + ', ' + STATUS[alt.status].label);
+    }
+    if (c.reason) notes.push('Cannot be a pass: ' + c.reason);
+    if (c.status === 'unassessable') {
+      notes.push('The full-scale value is at or below this threshold, so it cannot be assessed' + (c.excluded ? ' (' + readings(c.excluded) + ' at full scale excluded)' : ''));
+    } else if (c.unexcluded) {
+      notes.push(readings(c.excluded) + ' at full scale excluded: ' + amount(c, c.used) + ' ' + unitAt(c, c.used) + '. Without the exclusion: ' + amount(c, c.unexcluded.used) + ' ' + unitAt(c, c.unexcluded.used) + ' (' + STATUS[c.unexcluded.status].label + ')');
+    }
+    return notes;
+  }
+
+  function showDetail() {
+    var selectable = rows.filter(function (r) { return r.criteria.some(function (c) { return c.key; }); });
+    var row = userPick ? selectable.filter(function (r) { return r.criteria.some(function (c) { return c.id === critId; }); })[0] : null;
+    if (!row) {
+      // nothing picked, or the picked row is gone: show the worst result there is
+      userPick = false;
+      var top = worst(selectable.reduce(function (all, r) { return all.concat(r.criteria); }, []));
+      critId = top ? top.id : null;
+      row = top ? rowOf(top.id) : null;
+    }
+    rows.forEach(function (r) { r.button.setAttribute('aria-pressed', String(r === row)); });
+    var detail = $('detail');
+    detail.hidden = !row;
+    $('work').classList.toggle('beside', !!row);
+    if (!row) { if (jump.parentNode) jump.parentNode.removeChild(jump); return; }
+    row.button.parentNode.insertBefore(jump, row.button.nextSibling);
+    // beside the board when there is room, otherwise directly under the selected row
+    if (wide.matches) $('work').appendChild(detail);
+    else row.button.parentNode.insertBefore(detail, jump.nextSibling);
+    var c = row.criteria.filter(function (k) { return k.id === critId; })[0];
+    $('detailTitle').textContent = row.owner + ': ' + measureName(c);
+    $('detailChannel').textContent = c.key ? 'Channel ' + channelName(c.key) : 'No channel';
+    var sw = clear($('levelSwitch'));
+    row.criteria.forEach(function (k) {
+      sw.appendChild(el('button', { type: 'button', class: 'seg', 'aria-pressed': String(k.id === critId), text: levelName(k), onclick: function () {
+        critId = k.id; userPick = true; showDetail();
+        var on = $('levelSwitch').querySelector('[aria-pressed=true]'); if (on) on.focus();
+      } }));
+    });
+    sw.appendChild(badge(c.status));
+    var list = clear($('detailFacts'));
+    facts(c).forEach(function (t) { list.appendChild(el('li', { text: t })); });
+    renderCharts();
+  }
+  wide.addEventListener('change', function () { if (model) showDetail(); });
 
   function iwobTable(t) {
     if (t.status === 'nodata') return el('p', { text: 'No torsional vibration data. A channel can be mapped in the tool panel.' });
@@ -877,7 +1197,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     var body = el('tbody');
     t.levels.forEach(function (l, i) {
       var row = el('tr', null, el('th', { scope: 'row', text: l.name }), el('td', { text: ranges[i] + ' ft.lbf' }));
-      t.channels.forEach(function (c) { row.appendChild(el('td', { text: num(c.levels[i].seconds / 60, 1) + ' min' })); });
+      t.channels.forEach(function (c) { row.appendChild(el('td', { text: minutes(c.levels[i].seconds) + ' min' })); });
       body.appendChild(row);
     });
     return el('div', { class: 'scroll' }, el('table', null, el('thead', null, head), body));
@@ -885,54 +1205,61 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
 
   /* ---------- warnings ---------- */
 
-  function renderWarnings() {
-    var w = [], o = model.opts, i;
+  /* Everything to say beyond the numbers. `owners` and `topics` are whatever means the real exposure
+   * could be higher or was not checked, and is always shown open; `info` changes no result. */
+  function collectNotes() {
+    var o = model.opts, i, info = [], topics = [], byTopic = dict();
+    function note(topic, text) {
+      if (!byTopic[topic]) topics.push(byTopic[topic] = { topic: topic, texts: [] });
+      if (byTopic[topic].texts.indexOf(text) < 0) byTopic[topic].texts.push(text);
+    }
     var rotatingSeconds = 0, nullDepth = 0;
     for (i = 0; i < las.n; i++) {
       if (las.depth && isNaN(las.depth[i])) nullDepth++;
       if (C.inDepth(las, o, i) && C.rotating(las, o, i)) rotatingSeconds += i + 1 < las.n ? las.t[i + 1] - las.t[i] : las.medianStep;
     }
-    if (!las.rpm) w.push('No surface RPM: every row is counted because non-rotating time cannot be separated.');
-    if (!las.depth) w.push('No DEPTH channel: the whole file is computed.');
-    if (nullDepth) w.push('Rows without a depth value (not counted): ' + num(nullDepth) + '.');
-    if (las.badRows) w.push('Rows skipped (wrong column count or time): ' + num(las.badRows) + '.');
-    if (las.negativeValues) w.push(num(las.negativeValues) + ' negative RPM, stick or shock/vibration values rejected as invalid.');
-    if (las.duplicateRows) w.push('Exact duplicate rows dropped: ' + num(las.duplicateRows) + '.');
-    if (las.unsortedRows) w.push('Rows were not in time order (' + num(las.unsortedRows) + ' backward steps) and have been sorted.');
 
-    if (model.unchecked.length) w.push('Channels not checked by any selected tool: ' + model.unchecked.map(channelName).join(', '));
+    if (model.unchecked.length) note('Not checked', 'channels no selected tool evaluates: ' + model.unchecked.map(channelName).join(', '));
     C.detectTools(las).forEach(function (id) {
-      if (state.selected.indexOf(id) < 0) w.push(C.toolDefinition({ id: id }).name + ' is in the file but not selected, so it is not checked.');
+      if (state.selected.indexOf(id) < 0) note('Not checked', C.toolDefinition({ id: id }).name + ' is in the file but not selected');
     });
-    if (model.stick.ceiling) w.push('STICK hit its ceiling of ' + C.STICK_CEILING + ' in ' + num(model.stick.ceiling) + ' readings. Real stick/slip may be worse than computed (not excluded).');
-    if (model.stick.scaleSuspect) w.push('STICKRATIO appears to be on the wrong scale (about 100 times smaller than STICK / (2 × CRPM)). Check the channel.');
-    if (model.stick.status === 'nodata') w.push('Stick/slip: no data in this range.');
+    if (!model.tools.some(function (t) { return t.group !== 'iwob'; })) note('Not checked', 'no tool with a pass/fail limit is selected');
+    if (model.stick.status === 'nodata') note('Not checked', 'Stick/slip has no usable data in this range, not a pass');
     model.tools.forEach(function (t) {
+      if (t.status === 'nodata') note('Not checked', t.name + ' has no usable data, not a pass');
+      else if (t.incomplete) note('Not checked', t.name + ' is missing ' + t.missing.join(', '));
       if (t.group === 'iwob') {
-        if (t.highSeconds > 0) w.push(t.name + ': ' + num(t.highSeconds / 60, 1) + ' min in High or Severe torsional vibration.');
+        if (t.highSeconds > 0) note('Torsional vibration', t.name + ': ' + minutes(t.highSeconds) + ' min in High or Severe, with no pass/fail limit');
+        else if (t.status !== 'nodata') info.push(t.name + ': torsional vibration has severity levels only, with no pass/fail limit.');
       }
-      if (t.status === 'nodata') w.push(t.name + ': no shock/vibration data, so it cannot be checked (this is not a pass).');
-      else if (t.incomplete) w.push(t.name + ': missing ' + t.missing.join(', '));
-      if (t.group === 'single' && t.criteria.some(function (c) { return c.slot === 'cps' && c.key; })) w.push(t.name + ': SHKR is valid here only if the tool counts shocks above 50 g. Confirm the tool setup.');
+      if (t.group === 'single' && t.criteria.some(function (c) { return c.slot === 'cps' && c.key; })) note('Tool setup', t.name + ': SHKR is valid here only if the tool counts shocks above 50 g. Confirm the setup');
       t.criteria.forEach(function (c) {
         if (c.type !== 'counter' || !c.key) return;
-        w.push(t.name + ': cumulative counts use only the increase inside the selected range, not counts accumulated before it.');
-        if (c.lastValue > c.mediumMark) w.push(t.name + ': the absolute counter reads ' + num(c.lastValue) + ', above the ' + (c.lastValue > c.limit ? num(c.limit) + ' High limit' : num(c.mediumMark) + ' Medium limit') + '. Check the counts accumulated on this tool.');
+        note('Counters', t.name + ': only the increase inside the selected range is counted, not counts accumulated before it');
+        if (c.lastValue > c.mediumMark) note('Counters', t.name + ': the absolute counter reads ' + num(c.lastValue) + ', above the ' + (c.lastValue > c.limit ? num(c.limit) + ' High limit' : num(c.mediumMark) + ' Medium limit') + '. Check the counts accumulated on this tool');
+        else if (c.used >= c.mediumMark) note('Counters', t.name + ': the increase is in the Medium risk band (≥' + num(c.mediumMark) + ')');
       });
     });
 
-    var stopped = {};
-    flat(model).forEach(function (x) {
-      // the lowest threshold of a channel gives the largest count
-      if (x.c.stoppedAbove) stopped[x.c.key] = Math.max(stopped[x.c.key] || 0, x.c.stoppedAbove);
-    });
-    Object.keys(stopped).forEach(function (key) {
-      w.push('Readings above a threshold not counted because surface RPM < 5: ' + num(stopped[key]) + ' on ' + channelName(key) + '.');
-    });
-
-    var all = flat(model), seen = {}, gaps = [], peaks = [], excluded = [], verdictNotes = [];
+    var cannot = dict();
+    var all = flat(model), seen = dict(), gaps = [], peaks = [], excluded = [];
+    // results that could change, grouped by tool and then by measurement
+    var owners = [], could = dict();
+    function add(owner, head, text) {
+      if (!could[owner]) { could[owner] = { order: [], by: dict() }; owners.push(owner); }
+      var g = could[owner];
+      if (!g.by[head]) { g.by[head] = []; g.order.push(head); }
+      if (g.by[head].indexOf(text) < 0) g.by[head].push(text);
+    }
+    function heading(c) { return measureName(c) + (c.key ? ', ' + channelName(c.key) : ''); }
     all.forEach(function (x) {
       var c = x.c;
+      if (c.unclassifiedSeconds > 0) note('Time not classified', 'Stick % (' + levelName(c) + ') ' + minutes(c.unclassifiedSeconds) + ' min has no CRPM and is not counted');
+      if (c.status === 'unassessable') {
+        var what = x.owner + ', ' + measureName(c), why = c.reason ? ' (also ' + c.reason + ')' : '';
+        if (!cannot[what + why]) cannot[what + why] = { what: what, why: why, levels: [] };
+        cannot[what + why].levels.push(levelName(c));
+      }
       if (!c.key) return;
       var name = channelName(c.key);
       if (!seen['gap' + c.key] && c.gapSeconds >= 60 && rotatingSeconds) {
@@ -949,22 +1276,64 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
         excluded.push(name + ' ' + num(c.excluded));
       }
     });
-    all.forEach(function (x) {
-      var c = x.c, a = flips(c);
-      if (c.status === 'unconfirmed' && c.unexcluded) verdictNotes.push('Not confirmed: ' + x.owner + ', ' + critTitle(c) + '. ' + num(c.excluded) + ' readings excluded: ' + amount(c, c.used) + ' ' + unitFor(c) + '; without the exclusion ' + amount(c, c.unexcluded.used) + ' ' + unitFor(c) + ' (' + STATUS[c.unexcluded.status].label + ').');
-      if (a) verdictNotes.push('Depends on the hold limit: ' + x.owner + ', ' + critTitle(c) + '. At ' + o.cap + ' s: ' + amount(c, c.used) + ' ' + unitFor(c) + ' (' + STATUS[c.status].label + '). At ' + model.altCap + ' s: ' + amount(c, a.used) + ' ' + unitFor(c) + ' (' + STATUS[a.status].label + ').');
-      if (closeToLine(c)) verdictNotes.push('Very close to the line: ' + x.owner + ', ' + critTitle(c) + ' = ' + amount(c, c.used) + ' / ' + limitText(c) + ' (within 5%).');
+    Object.keys(cannot).forEach(function (k) {
+      var n = cannot[k];
+      note('Not assessable', n.what + ' (' + n.levels.join(' and ') + '): the threshold is at or above the sensor full scale' + n.why);
     });
-    if (excluded.length) w.unshift('Full-scale readings excluded in the selected range: ' + excluded.join(', ') + '.');
-    w = verdictNotes.concat(w);
-    if (gaps.length) w.push('Telemetry gaps (of ' + num(rotatingSeconds / 60) + ' counted min with no usable value; real time above threshold may be higher): ' + gaps.join(', ') + '.');
-    if (peaks.length) w.push('A peak reading counts once, so the real number of shocks may be higher: ' + peaks.join(', ') + '.');
+    all.forEach(function (x) {
+      var c = x.c, a = flips(c), head = heading(c), level = levelName(c) + ': ';
+      if (c.status === 'unconfirmed' && c.unexcluded) add(x.owner, head, level + 'not confirmed. ' + readings(c.excluded) + ' excluded: ' + amount(c, c.used) + ' ' + unitAt(c, c.used) + '; without the exclusion ' + amount(c, c.unexcluded.used) + ' ' + unitAt(c, c.unexcluded.used) + ' (' + STATUS[c.unexcluded.status].label + ').' + (c.reason ? ' Cannot be a pass: ' + c.reason + '.' : ''));
+      else if (c.status === 'unconfirmed') add(x.owner, head, level + 'not confirmed' + (c.reason ? ', ' + c.reason : model.stick.scaleSuspect && x.owner === 'Stick/slip' ? ', STICKRATIO scale doubtful' : '') + '.');
+      if (a) add(x.owner, head, level + 'depends on the hold limit. At ' + o.cap + ' s: ' + amount(c, c.used) + ' ' + unitAt(c, c.used) + ' (' + STATUS[c.status].label + '). At ' + model.altCap + ' s: ' + amount(c, a.used) + ' ' + unitAt(c, a.used) + ' (' + STATUS[a.status].label + ').');
+      if (closeToLine(c)) add(x.owner, head, level + 'very close to the line, ' + amount(c, c.used) + ' / ' + limitText(c) + ' (within 5%).');
+    });
+    var stopped = stoppedByChannel();
+    Object.keys(stopped).forEach(function (key) {
+      var x = all.filter(function (y) { return y.c.key === key; })[0];
+      add(x.owner, heading(x.c), 'Readings above a threshold not counted because surface RPM < 5: ' + num(stopped[key]) + ' on ' + channelName(key) + '.');
+    });
 
-    var box = clear($('warnings'));
-    box.appendChild(el('h2', { text: 'Warnings (' + w.length + ')' }));
-    if (!w.length) box.appendChild(el('p', { class: 'muted', text: 'No warnings.' }));
-    else box.appendChild(el('ul', null));
-    w.forEach(function (t) { box.lastChild.appendChild(el('li', { text: t })); });
+    if (model.stick.scaleSuspect) note('Doubtful scale', 'STICKRATIO is about 100 times smaller than STICK / (2 × CRPM). Check the channel');
+    if (model.stick.ceiling) note('Sensor ceiling', 'STICK hit its ceiling of ' + C.STICK_CEILING + ' in ' + readings(model.stick.ceiling) + ', so real stick/slip may be worse (not excluded)');
+    if (excluded.length) note('Full-scale readings excluded', excluded.join(', '));
+    if (gaps.length) note('Telemetry gaps', 'no usable value for part of the ' + num(rotatingSeconds / 60) + ' counted min, so time above threshold may be higher: ' + gaps.join(', '));
+    if (peaks.length) note('Peak readings', 'each counts once, so there may be more shocks: ' + peaks.join(', '));
+    if (!las.rpm) note('No surface RPM', 'non-rotating time cannot be separated, so every row is counted');
+    if (nullDepth) note('Rows not used', readings(nullDepth).replace('reading', 'row') + ' without a depth value');
+    if (las.badRows) note('Rows not used', readings(las.badRows).replace('reading', 'row') + ' unreadable (wrong column count or time)');
+    if (las.negativeValues) note('Rows not used', las.negativeValues === 1 ? '1 negative RPM, stick or shock/vibration value rejected' : num(las.negativeValues) + ' negative RPM, stick or shock/vibration values rejected');
+
+    if (!las.depth) info.push('No DEPTH channel: the whole file is computed.');
+    if (las.duplicateRows) info.push('Exact duplicate rows dropped: ' + num(las.duplicateRows) + '.');
+    if (las.unsortedRows) info.push('Rows were not in time order (' + num(las.unsortedRows) + ' backward steps) and have been sorted.');
+    return { owners: owners, could: could, topics: topics, info: info };
+  }
+
+  function renderWarnings() {
+    var n = model.notes, box = clear($('warnings'));
+    box.hidden = !(n.owners.length || n.topics.length || n.info.length);
+    if (n.owners.length || n.topics.length) box.appendChild(el('h2', { text: 'Could change a result' }));
+    if (n.owners.length) {
+      var groups = el('div', { class: 'could' });
+      box.appendChild(groups);
+      n.owners.forEach(function (owner) {
+        var ul = el('ul');
+        n.could[owner].order.forEach(function (head) {
+          ul.appendChild(el('li', null, el('b', { text: head }), '. ' + n.could[owner].by[head].join(' ')));
+        });
+        groups.appendChild(el('div', null, el('h3', { text: owner }), ul));
+      });
+    }
+    if (n.topics.length) {
+      var list = el('ul', { class: 'topics' });
+      n.topics.forEach(function (t) { list.appendChild(el('li', null, el('b', { text: t.topic }), ': ' + t.texts.join('; ') + '.')); });
+      box.appendChild(list);
+    }
+    if (n.info.length) {
+      var notes = el('ul');
+      n.info.forEach(function (t) { notes.appendChild(el('li', { text: t })); });
+      box.appendChild(el('details', null, el('summary', { text: 'Data quality notes (' + n.info.length + ')' }), notes));
+    }
   }
 
   function readingInterval(key) {
@@ -980,17 +1349,6 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   }
 
   /* ---------- charts ---------- */
-
-  function renderCritSelect() {
-    var sel = clear($('critSelect')), all = flat(model).filter(function (x) { return x.c.key; });
-    all.forEach(function (x) { sel.appendChild(el('option', { value: x.c.id, text: x.owner + ': ' + critTitle(x.c) })); });
-    if (!all.some(function (x) { return x.c.id === critId; })) {
-      var best = all.slice().sort(function (a, b) { return (b.c.status === 'out') - (a.c.status === 'out') || b.c.percent - a.c.percent; })[0];
-      critId = best ? best.c.id : null;
-    }
-    sel.value = critId || '';
-  }
-  $('critSelect').addEventListener('change', function () { critId = this.value; renderCharts(); });
 
   function niceStep(span, n) {
     var raw = span / n || 1, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p;
@@ -1058,8 +1416,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
   }
 
   function selected() {
-    var hit = flat(model).filter(function (x) { return x.c.id === critId; })[0];
-    return hit || null;
+    return flat(model).filter(function (x) { return x.c.id === critId; })[0] || null;
   }
 
   function renderCharts() {
@@ -1128,7 +1485,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     if (isStick) top = Math.min(top, 400);
     top = top || 1;
 
-    var W = Math.max(280, box.clientWidth), H = 460, L = 58, R = 14, T = 16 + lines.length * 14, B = 36;
+    var W = Math.max(280, box.clientWidth), H = (box.clientWidth < 420 ? 220 : 280) + lines.length * 14, L = 58, R = 14, T = 16 + lines.length * 14, B = 36;
     if (maxY === minY) { minY -= 1; maxY += 1; }
     var X = function (v) { return L + Math.min(v, top) / top * (W - L - R); };
     var Y = function (y) { return T + (y - minY) / (maxY - minY) * (H - T - B); };
@@ -1137,7 +1494,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       s.appendChild(svg('line', { class: 'grid', x1: X(v), x2: X(v), y1: T, y2: H - B }));
       s.appendChild(svg('text', { x: X(v), y: H - B + 15, 'text-anchor': 'middle', text: num(v, v % 1 ? 1 : 0) }));
     });
-    if (useDepth) ticks(minY, maxY, 7).forEach(function (v) {
+    if (useDepth) ticks(minY, maxY, 6).forEach(function (v) {
       s.appendChild(svg('line', { class: 'grid', x1: L, x2: W - R, y1: Y(v), y2: Y(v) }));
       s.appendChild(svg('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', text: num(v) }));
     });
@@ -1177,7 +1534,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
 
   function drawCumulative(box, hit) {
     var c = hit.c, sc = scaleFor(c), unit = unitFor(c);
-    $('cumNote').textContent = hit.owner + ': ' + critTitle(c) + '. Limit ' + limitText(c) + '.';
+    $('cumNote').textContent = critTitle(c) + '. Limit ' + limitText(c) + '.';
     if (!c.hasData) { box.appendChild(el('p', { class: 'muted', text: 'No data in the selected range.' })); return; }
     // time span of the rows inside the depth range
     var first = -1, last = -1;
@@ -1185,7 +1542,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     if (first < 0) return;
     var t0 = las.t[first], t1 = Math.max(las.t[last] + las.medianStep, t0 + 1);
     var pts = [[t0, 0]].concat(c.series, [[t1, c.used]]);
-    var W = Math.max(280, box.clientWidth), H = 320, L = 52, R = 14, T = 20, B = 36;
+    var W = Math.max(280, box.clientWidth), H = box.clientWidth < 420 ? 180 : 220, L = 52, R = 14, T = 20, B = 36;
     var top = Math.max(c.limit, c.used) * 1.12 / sc;
     var X = function (t) { return L + (t - t0) / (t1 - t0) * (W - L - R); };
     var Y = function (v) { return H - B - v / sc / top * (H - T - B); };
@@ -1219,7 +1576,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
       while (seg < pts.length - 2 && pts[seg + 1][0] <= at) seg++;
       var a = pts[seg], b = pts[seg + 1];
       var v = b[0] > a[0] ? a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (at - a[0]) / (b[0] - a[0]))) : b[1];
-      points.push({ x: X(at), y: Y(v), tip: fmtTime(at) + '\nUsed ' + amount(c, v) + ' ' + unit + '\n' + (v > c.limit ? 'Over the limit' : amount(c, c.limit - v) + ' ' + unit + ' left') });
+      points.push({ x: X(at), y: Y(v), tip: fmtTime(at) + '\nUsed ' + amount(c, v) + ' ' + unit + '\n' + (v > c.limit ? 'Over the limit' : margin(c, c.limit - v) + ' ' + unitAt(c, c.limit - v) + ' left') });
     }
     box.appendChild(s);
     explore(s, points, 'Cumulative chart against time');
@@ -1230,7 +1587,7 @@ footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
     if (window.innerWidth === lastWidth) return;
     lastWidth = window.innerWidth;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (model) renderCharts(); }, 150);
+    resizeTimer = setTimeout(function () { if (model && !$('detail').hidden) renderCharts(); }, 150);
   });
 })();
 </script>
