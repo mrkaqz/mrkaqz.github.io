@@ -12,6 +12,7 @@ Personal site hosted on GitHub Pages at **[ronnarong.dev](https://www.ronnarong.
 | [LAS Analyzer](/las-analyzer/) | Browser-based tool for analyzing MWD/RSS drilling data from LAS 2.0 files. Drag-and-drop upload, outlier filtering, and interactive crossplot charts. | HTML · v2.1.1 |
 | [Shock & Vibration Check](/snv/) | Checks shock, vibration and stick/slip in a time-based LAS file against per-tool limits. Shows which BHA tools are out of spec and how much limit is left, with a depth range filter and charts. | HTML · LAS 2.0 |
 | [Landing Projection](/landing/) | Browser-based Minimum Curvature calculator for directional drilling surveys. Three-station output, live TD slider, dogleg severity indicators & dual units. | HTML · v1.1 |
+| [DMAG Survey Filter](/dmag/) | Filters DMAG survey text files by station status. Drops rejected surveys, previews the result, and downloads the kept rows unchanged. Runs entirely in the browser. | HTML |
 | [drillingDB](https://github.com/mrkaqz/drillingDB) | Local-network web app that digitises directional drilling motor output tracking. Batch import, cross-well analytics, BHA library & Excel export. | Python · FastAPI · v1.3 |
 | [Question Viewer](/question/) | Browser-based viewer for e-learning quiz exports. Load a local `questionData.js.download` file to browse all questions with correct answers highlighted. Supports multiple choice, ordering, and drag-and-drop types with live search. | HTML · v2.0 |
 
@@ -20,6 +21,7 @@ Personal site hosted on GitHub Pages at **[ronnarong.dev](https://www.ronnarong.
 ```
 mrkaqz.github.io/
 ├── index.html        # Landing page
+├── dmag/             # DMAG survey filter
 ├── downlink/         # Simple Downlink app
 ├── landing/          # Directional Drilling Landing Projection tool
 ├── las-analyzer/     # LAS file analyzer
