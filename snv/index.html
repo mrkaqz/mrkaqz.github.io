@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; font-src 'none'; img-src data:">
+<title>Shock &amp; Vibration limit check from LAS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h3l2-6 4 12 2-6h3' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #e9edf0; --surface: #ffffff; --raised: #f4f6f8;
+  --ink: #141a20; --ink-2: #55616d; --line: #d3d9df; --grid: #e7eaed; --axis: #b9c0c7;
+  --series: #257de0; --accent: #14528f; --accent-ink: #ffffff;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --on-serious: #1c0d04; --crit: #dc3c3d; --none: #8a949e;
+  --on-good: #06230b; --on-warn: #1c1402; --on-crit: #ffffff; --on-none: #101418;
+  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d1013; --surface: #171b1f; --raised: #20252a;
+    --ink: #edf0f3; --ink-2: #9fa9b3; --line: #2e353c; --grid: #2a3036; --axis: #4a535b;
+    --series: #338ced; --accent: #6db0f5; --accent-ink: #06111d;
+    --crit: #e5504f; --none: #7d8791; --on-crit: #10090a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--body); }
+main, header, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 20px; padding-bottom: 8px; }
+h1 { font: 600 26px/1.25 var(--display); margin: 0 0 2px; }
+h2 { font: 600 19px/1.3 var(--display); margin: 0 0 10px; }
+h3 { font: 600 17px/1.3 var(--display); margin: 0; }
+p { margin: 0 0 8px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin: 0 0 16px; min-width: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, select, input[type=number], input[type=text] {
+  min-height: 40px; border: 1px solid var(--axis); border-radius: 4px; background: var(--surface); padding: 4px 10px; max-width: 100%;
+}
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 8px 18px; }
+button.link { border: 0; background: none; color: var(--accent); text-decoration: underline; padding: 4px 0; min-height: 32px; text-align: left; }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+:focus-visible { outline: 3px solid var(--series); outline-offset: 2px; }
+label.check { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; }
+.field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.field > span { font-size: 13px; color: var(--ink-2); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+
+#drop { border: 2px dashed var(--axis); text-align: center; padding: 34px 16px; }
+#drop.compact { text-align: left; padding: 12px 16px; border-style: solid; border-width: 1px; }
+body.dragging #drop { border-color: var(--series); background: var(--raised); }
+#drop.compact .intro { display: none; }
+#error { border-left: 6px solid var(--crit); }
+#fileSummary dl { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 0; }
+#fileSummary dt { font-size: 12px; color: var(--ink-2); }
+#fileSummary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.chip { font-size: 12px; border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; overflow-wrap: anywhere; }
+
+/* the verdict slab: the one loud thing on the page */
+.verdict { display: grid; grid-template-columns: 84px 1fr; margin: 0 0 16px; border-radius: 6px; overflow: hidden; background: var(--surface); border: 2px solid var(--state); }
+.verdict .mark { background: var(--state); color: var(--on-state); display: flex; align-items: center; justify-content: center; font: 700 44px/1 var(--display); }
+.verdict .text { padding: 14px 18px; min-width: 0; }
+.verdict .big { font: 700 32px/1.15 var(--display); margin: 0 0 4px; }
+.verdict ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.s-out { --state: var(--crit); --on-state: var(--on-crit); }
+.s-near { --state: var(--warn); --on-state: var(--on-warn); }
+.s-unconfirmed { --state: var(--serious); --on-state: var(--on-serious); }
+.s-ok { --state: var(--good); --on-state: var(--on-good); }
+.s-unassessable, .s-incomplete, .s-nodata, .s-info { --state: var(--none); --on-state: var(--on-none); }
+.badge { display: inline-flex; gap: 6px; align-items: center; border-radius: 3px; background: var(--state); color: var(--on-state); font: 600 13px/1.4 var(--display); padding: 2px 8px; white-space: nowrap; }
+
+.tool { background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--state); border-radius: 6px; padding: 12px 14px; margin: 0 0 12px; }
+.tool > .head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.tool > .head .muted { font-size: 13px; }
+.crit { display: grid; grid-template-columns: minmax(150px, 1.2fr) minmax(120px, 2fr) minmax(140px, 1fr); gap: 2px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); margin-top: 8px; }
+.crit + .crit { margin-top: 0; }
+.crit .name button { font-weight: 600; }
+.crit .name { min-width: 0; }
+.crit .fig { font: 600 17px/1.25 var(--display); font-variant-numeric: tabular-nums; }
+.crit .fig small { font: 13px/1.4 var(--body); color: var(--ink-2); display: block; }
+.crit .note { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
+.bar { display: block; width: 100%; height: 22px; overflow: visible; }
+.bar .track { fill: var(--raised); stroke: var(--line); }
+.bar .fill { fill: var(--state); }
+.bar .near { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 2; }
+.bar .lim { stroke: var(--ink); stroke-width: 2; }
+
+#warnings ul { margin: 0; padding-left: 20px; }
+#warnings li { margin-bottom: 4px; overflow-wrap: anywhere; }
+summary { cursor: pointer; font: 600 17px/1.5 var(--display); min-height: 32px; }
+details[open] > summary { margin-bottom: 10px; }
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 14px; margin-bottom: 10px; }
+.cfg { border-top: 1px solid var(--line); padding: 12px 0; }
+.cfg .row { margin-top: 6px; }
+.cfg .field { flex: 1 1 190px; max-width: 320px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+th { font-weight: 600; color: var(--ink-2); }
+
+.chart { position: relative; margin-top: 8px; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--ink-2); font: 12px var(--body); font-variant-numeric: tabular-nums; }
+.chart text.strong { fill: var(--ink); font-weight: 600; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .axis { stroke: var(--axis); stroke-width: 1; }
+.chart .ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .ref.medium { stroke-dasharray: 2 3; }
+#settingsNote { border-left: 6px solid var(--warn); }
+#settingsNote ul { margin: 0 0 8px; padding-left: 20px; overflow-wrap: anywhere; }
+.chart .line { stroke: var(--series); stroke-width: 2; fill: none; stroke-linejoin: round; }
+.chart .low { fill: var(--good); stroke: var(--surface); stroke-width: 1; }
+.chart .med { fill: var(--warn); stroke: var(--ink); stroke-width: .8; }
+.chart .high { fill: var(--crit); stroke: var(--surface); stroke-width: 1; }
+.chart .skip { fill: none; stroke: var(--none); stroke-width: 1.2; }
+.chart .cursor { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px 24px; }
+.charts > div { min-width: 0; }
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--surface); border-radius: 4px; padding: 6px 10px; font-size: 13px; max-width: 260px; white-space: pre-line; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+footer { padding-bottom: 32px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 620px) {
+  .crit { grid-template-columns: 1fr; }
+  .verdict { grid-template-columns: 48px 1fr; }
+  .verdict .mark { font-size: 28px; }
+  .verdict .big { font-size: 24px; }
+  .row > .field { flex: 1 1 120px; }
+  input[type=number] { width: 100%; }
+  .cfg .field { flex-basis: 100%; max-width: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Shock &amp; Vibration limit check</h1>
+  <p class="muted">Which tool is out of spec and how much limit is left, from a time-based LAS. Everything is computed on this machine; the file is not sent anywhere.</p>
+</header>
+<main>
+  <noscript><p class="panel">This page needs JavaScript.</p></noscript>
+  <div id="verdict" aria-live="polite" hidden></div>
+  <section class="panel" id="settingsNote" aria-label="Non-default settings" hidden></section>
+  <section class="panel" id="drop" aria-label="Upload a LAS file">
+    <p class="intro">Drop a .las file here, or choose one.</p>
+    <button type="button" class="primary" id="pick">Upload LAS file</button>
+    <input type="file" id="file" name="file" accept=".las,.LAS,.txt" hidden>
+    <span id="busy" role="status" class="muted"></span>
+    <div id="fileSummary"></div>
+  </section>
+  <section class="panel" id="error" role="alert" hidden></section>
+
+  <div id="results" hidden>
+    <section class="panel" aria-label="Range to evaluate">
+      <div class="row">
+        <label class="field"><span id="fromLabel">Depth from</span><input type="number" id="from" name="from" step="any" inputmode="decimal"></label>
+        <label class="field"><span id="toLabel">to</span><input type="number" id="to" name="to" step="any" inputmode="decimal"></label>
+        <button type="button" id="resetDepth">Whole file</button>
+        <label class="field"><span>Hold a reading at most (seconds)</span><input type="number" id="cap" name="cap" min="10" max="3600" step="10"></label>
+      </div>
+      <p id="rangeNote" class="small muted" style="margin:8px 0 0"></p>
+      <details style="margin-top:8px">
+        <summary class="small">Counting rules</summary>
+        <p class="small muted">A result is Not confirmed, never a pass, when more than 25% of the counted time has no usable value, or more than 25% of rows are unreadable or have no depth.</p>
+        <label class="check"><input type="checkbox" id="rotatingOnly" name="rotatingOnly">Skip non-rotating rows (surface RPM &lt; 5)</label>
+        <label class="check"><input type="checkbox" id="excludeFullScale" name="excludeFullScale">Exclude PowerDrive Orbit full-scale readings</label>
+        <div class="row" id="cutoffs"></div>
+        <div class="row" id="stickSourceRow" hidden><label class="field"><span>Stick/slip source</span><select id="stickSource" name="stickSource"></select></label></div>
+      </details>
+    </section>
+    <section class="panel" id="rangeError" role="alert" hidden></section>
+
+    <div id="computed">
+      <div id="board"></div>
+      <section class="panel" id="warnings"></section>
+    </div>
+
+    <section class="panel">
+      <details id="toolPanel">
+        <summary>Tools in the BHA and channel mapping</summary>
+        <div class="picker" id="toolList"></div>
+        <form class="row" id="customForm">
+          <label class="field"><span>Other tool without triaxial sensor (name)</span><input type="text" id="customName" name="customName" maxlength="40"></label>
+          <button type="submit">Add tool</button>
+        </form>
+        <div id="toolConfig" style="margin-top:12px"></div>
+      </details>
+    </section>
+
+    <section class="panel" id="chartPanel">
+      <h2>Charts</h2>
+      <label class="field" style="max-width:620px"><span>Criterion shown</span><select id="critSelect" name="critSelect"></select></label>
+      <div class="charts" style="margin-top:12px">
+        <div>
+          <h3 id="depthTitle">Value against depth</h3>
+          <div class="legend" id="depthLegend"></div>
+          <div class="chart" id="depthChart"></div>
+          <p class="small muted" id="depthNote"></p>
+        </div>
+        <div>
+          <h3>Cumulative time / count against the limit</h3>
+          <p class="small muted" id="cumNote"></p>
+          <div class="chart" id="cumChart"></div>
+        </div>
+      </div>
+      <details style="margin-top:12px"><summary class="small">Readings above threshold (table)</summary><div class="scroll" id="exceedTable"></div></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Limits follow published shock and vibration guidelines (2011). The RTA675 (Electronic + hanger) and DV6MT (Fixed chassis) groups are user-assigned and are not in those guidelines.</p>
+  <p>Screening aid only. Confirm against memory data and the tool procedure before deciding. The file is read and computed in this browser only.</p>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.SnvCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var SVG = 'http://www.w3.org/2000/svg';
+
+  /* All text that can come from a file goes through textContent / text nodes only. */
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    return fill(n, attrs, arguments);
+  }
+  function svg(tag, attrs) {
+    var n = document.createElementNS(SVG, tag);
+    return fill(n, attrs, arguments);
+  }
+  function fill(n, attrs, args) {
+    if (/^(input|select)$/i.test(n.nodeName) && !(attrs && attrs.name)) n.setAttribute('name', 'f' + (++fieldSeq));
+    for (var k in attrs || {}) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    for (var i = 2; i < args.length; i++) {
+      var c = args[i];
+      if (c === null || c === undefined || c === false) continue;
+      n.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+    }
+    return n;
+  }
+  var fieldSeq = 0;
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+
+  /* ---------- state and persistence (settings only, never file data) ---------- */
+
+  var STORE = 'snv-settings-v2';
+  var state = { selected: [], groups: {}, sizes: {}, custom: [], cap: 300, rotatingOnly: true, excludeFullScale: true, fullScale: {} };
+  // never carried to another file
+  var perFile = { mapping: {}, unselected: [] };
+
+  function validCap(v) { return typeof v === 'number' && isFinite(v) && v >= 10 && v <= 3600; }
+  function validCutoff(v) { return typeof v === 'number' && isFinite(v) && v > 0 && v <= 10000; }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE));
+    if (saved && typeof saved === 'object') {
+      Object.keys(state).forEach(function (k) {
+        if (saved[k] !== undefined && saved[k] !== null && typeof saved[k] === typeof state[k] && Array.isArray(saved[k]) === Array.isArray(state[k])) state[k] = saved[k];
+      });
+    }
+  } catch (e) { /* storage unavailable: keep defaults */ }
+  if (!validCap(state.cap)) state.cap = C.DEFAULTS.cap;
+  state.cap = Math.round(state.cap);
+  Object.keys(state.fullScale).forEach(function (k) {
+    if (C.DEFAULTS.fullScale[k] === undefined || !validCutoff(state.fullScale[k])) delete state.fullScale[k];
+  });
+  Object.keys(state.groups).forEach(function (k) { if (!C.GROUPS[state.groups[k]]) delete state.groups[k]; });
+  Object.keys(state.sizes).forEach(function (k) { if (!C.IWOB_BOUNDS[state.sizes[k]]) delete state.sizes[k]; });
+  state.custom = state.custom.filter(function (t) { return t && typeof t.id === 'string' && /^custom-[a-z0-9]+$/.test(t.id) && typeof t.name === 'string'; });
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  var las = null, fileName = '', model = null, critId = null;
+
+  /* ---------- formatting ---------- */
+
+  var MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  function fmtTime(t) {
+    var d = new Date(Math.round(t - 25569 * 86400) * 1000);
+    return d.getUTCDate() + '-' + MONTH[d.getUTCMonth()] + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  }
+  function num(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function depthText(d) { return d === null || d === undefined || isNaN(d) ? '' : num(d) + ' ' + (las.depthUnit || ''); }
+  function unitFor(c) { return c.unit === 'count' ? 'counts' : c.limit >= 12 * 3600 ? 'h' : 'min'; }
+  function scaleFor(c) { return c.unit === 'count' ? 1 : c.limit >= 12 * 3600 ? 3600 : 60; }
+  function amount(c, v) {
+    if (c.unit === 'count') return num(v);
+    var x = v / scaleFor(c), d = scaleFor(c) === 3600 ? 2 : 1;
+    // never let rounding make an overrun read as equal to the limit
+    if (v !== c.limit && x.toFixed(d) === (c.limit / scaleFor(c)).toFixed(d)) d += 2;
+    return num(x, d);
+  }
+  function limitText(c) { return num(c.limit / scaleFor(c)) + ' ' + unitFor(c); }
+
+  var STATUS = {
+    out: { icon: '✕', label: 'OUT OF SPEC' },
+    unconfirmed: { icon: '?', label: 'Not confirmed' },
+    near: { icon: '!', label: 'Near limit' },
+    unassessable: { icon: '⊘', label: 'Not assessable' },
+    ok: { icon: '✓', label: 'In spec' },
+    incomplete: { icon: '…', label: 'Incomplete' },
+    nodata: { icon: '–', label: 'No data' },
+    info: { icon: 'i', label: 'Information' }
+  };
+  function badge(status) {
+    return el('span', { class: 'badge s-' + status }, el('span', { 'aria-hidden': 'true', text: STATUS[status].icon }), STATUS[status].label);
+  }
+
+  function critTitle(c) {
+    var name = c.slot === 'stick' ? 'Stick %, ' + levelName(c) + ' threshold'
+      : c.type === 'counter' ? c.label
+      : c.label + ' > ' + c.threshold + ' ' + c.thresholdUnit + ' (' + levelName(c) + ')';
+    return c.key ? name + ', ' + channelName(c.key) : name;
+  }
+  function levelName(c) { return c.level === 'M' ? 'Medium' : 'High'; }
+
+  /* ---------- tooltip ---------- */
+
+  var tip = $('tip');
+  function showTip(text, x, y) {
+    tip.textContent = text;
+    tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(4, Math.min(x + 12, window.innerWidth - w - 4)) + 'px';
+    tip.style.top = (y - h - 10 < 4 ? y + 16 : y - h - 10) + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+  function tipFor(node, text) {
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-label', text);
+    function at(e) { showTip(text, e.clientX, e.clientY); }
+    node.addEventListener('pointermove', at);
+    node.addEventListener('pointerdown', at);
+    node.addEventListener('pointerleave', hideTip);
+    node.addEventListener('focus', function () { var r = node.getBoundingClientRect(); showTip(text, r.left + r.width / 2, r.top); });
+    node.addEventListener('blur', hideTip);
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  /* ---------- file loading ---------- */
+
+  function load(file) {
+    if (!file) return;
+    $('busy').textContent = ' Reading file…';
+    $('error').hidden = true;
+    var reader = new FileReader();
+    reader.onerror = function () { fail('Could not read the file. Choose it again.'); };
+    reader.onload = function () {
+      setTimeout(function () {
+        try {
+          las = C.parseLAS(String(reader.result));
+          fileName = file.name;
+          onLoaded();
+        } catch (err) {
+          fail(err && err.name === 'LasError' ? err.message : 'Could not process the file: ' + (err && err.message));
+          if (!(err && err.name === 'LasError')) console.error(err);
+        }
+        $('busy').textContent = '';
+      }, 20);
+    };
+    reader.readAsText(file, 'windows-1252');
+  }
+
+  function fail(message) {
+    las = null; model = null;
+    $('results').hidden = true;
+    $('verdict').hidden = true;
+    $('settingsNote').hidden = true;
+    clear($('fileSummary'));
+    $('drop').classList.remove('compact');
+    $('busy').textContent = '';
+    $('error').textContent = message;
+    $('error').hidden = false;
+  }
+
+  function selectDetected() {
+    C.detectTools(las).forEach(function (id) {
+      if (state.selected.indexOf(id) < 0 && perFile.unselected.indexOf(id) < 0) state.selected.push(id);
+    });
+  }
+
+  function onLoaded() {
+    perFile = { mapping: {}, unselected: [] };
+    selectDetected();
+    critId = null;
+    resetDepth();
+    $('from').disabled = $('to').disabled = $('resetDepth').disabled = !las.depth;
+    $('fromLabel').textContent = 'Depth from' + (las.depthUnit ? ' (' + las.depthUnit + ')' : '');
+    $('toLabel').textContent = 'to' + (las.depthUnit ? ' (' + las.depthUnit + ')' : '');
+    renderFileSummary();
+    renderStickSource();
+    $('results').hidden = false;
+    $('drop').classList.add('compact');
+    renderTools();
+    recompute();
+  }
+
+  function renderFileSummary() {
+    var box = clear($('fileSummary'));
+    function item(k, v) { return el('div', null, el('dt', { text: k }), el('dd', { text: v })); }
+    box.appendChild(el('dl', null,
+      item('File', fileName),
+      item('Well', las.well.WELL || 'not stated'),
+      item('Time span', fmtTime(las.t[0]) + ' to ' + fmtTime(las.t[las.n - 1])),
+      item('Depth', las.depth ? num(las.depthMin) + '–' + depthText(las.depthMax) : 'no channel'),
+      item('Rows', num(las.n))));
+    var chips = el('div', { class: 'chips' });
+    las.curves.forEach(function (c) {
+      if (/^TIME/.test(c.mnem)) return;
+      chips.appendChild(el('span', { class: 'chip', text: c.mnem + (c.tool ? ' · ' + c.tool : '') }));
+    });
+    box.appendChild(el('details', null, el('summary', { class: 'small', text: 'Channels found (' + chips.childNodes.length + ')' }), chips));
+  }
+
+  /* ---------- settings ---------- */
+
+  function resetDepth() {
+    $('from').value = las && las.depth ? Math.floor(las.depthMin) : '';
+    $('to').value = las && las.depth ? Math.ceil(las.depthMax) : '';
+  }
+
+  function options(cap) {
+    var from = parseFloat($('from').value), to = parseFloat($('to').value);
+    return {
+      from: isFinite(from) ? from : null, to: isFinite(to) ? to : null,
+      cap: cap || state.cap, rotatingOnly: state.rotatingOnly,
+      excludeFullScale: state.excludeFullScale, fullScale: state.fullScale
+    };
+  }
+
+  var timer = 0;
+  function later() { clearTimeout(timer); timer = setTimeout(recompute, 200); }
+
+  $('pick').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function () { load(this.files[0]); this.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (n) {
+    document.addEventListener(n, function (e) { e.preventDefault(); document.body.classList.add('dragging'); });
+  });
+  document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
+  document.addEventListener('drop', function (e) {
+    e.preventDefault();
+    document.body.classList.remove('dragging');
+    if (e.dataTransfer && e.dataTransfer.files.length) load(e.dataTransfer.files[0]);
+  });
+
+  $('from').addEventListener('input', later);
+  $('to').addEventListener('input', later);
+  $('resetDepth').addEventListener('click', function () { resetDepth(); recompute(); });
+  $('cap').value = state.cap;
+  $('cap').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (validCap(v)) { state.cap = Math.round(v); save(); later(); }
+  });
+  $('cap').addEventListener('change', function () { this.value = state.cap; });
+  ['rotatingOnly', 'excludeFullScale'].forEach(function (k) {
+    $(k).checked = state[k];
+    $(k).addEventListener('change', function () { state[k] = this.checked; save(); recompute(); });
+  });
+  Object.keys(C.DEFAULTS.fullScale).forEach(function (mnem) {
+    var input = el('input', { type: 'number', step: 'any', min: '0', 'data-cutoff': mnem, value: state.fullScale[mnem] !== undefined ? state.fullScale[mnem] : C.DEFAULTS.fullScale[mnem] });
+    input.addEventListener('input', function () {
+      var v = parseFloat(this.value);
+      if (validCutoff(v)) { state.fullScale[mnem] = v; save(); later(); }
+    });
+    $('cutoffs').appendChild(el('label', { class: 'field' }, el('span', { text: mnem + ' ≥' }), input));
+    input.addEventListener('change', function () { this.value = cutoffValue(mnem); });
+  });
+
+  function renderStickSource() {
+    var sel = clear($('stickSource'));
+    las.curves.forEach(function (c) { if (c.mnem === 'STICKRATIO') sel.appendChild(el('option', { value: c.tool, text: c.tool || 'STICKRATIO' })); });
+    $('stickSourceRow').hidden = sel.options.length < 2;
+  }
+  $('stickSource').addEventListener('change', recompute);
+
+  /* ---------- tool picker ---------- */
+
+  function allTools() {
+    return C.TOOLS.map(function (t) { return { id: t.id, name: t.name, custom: false, note: t.note }; })
+      .concat(state.custom.map(function (t) { return { id: t.id, name: t.name, custom: true }; }));
+  }
+  function toolConfig(id) {
+    var t = { id: id, group: state.groups[id], mapping: perFile.mapping[id] || {}, size: state.sizes[id] };
+    state.custom.forEach(function (c) { if (c.id === id) t.name = c.name; });
+    return t;
+  }
+  function selectedIds() {
+    return allTools().map(function (t) { return t.id; }).filter(function (id) { return state.selected.indexOf(id) >= 0; });
+  }
+  function setSelected(id, on) {
+    state.selected = state.selected.filter(function (x) { return x !== id; });
+    perFile.unselected = perFile.unselected.filter(function (x) { return x !== id; });
+    (on ? state.selected : perFile.unselected).push(id);
+    save();
+  }
+
+  $('customForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('customName').value.trim();
+    if (!name) return;
+    var id = 'custom-' + Date.now().toString(36);
+    state.custom.push({ id: id, name: name });
+    setSelected(id, true);
+    $('customName').value = '';
+    renderTools(); recompute();
+  });
+
+  var SLOT_LABEL = { grms: 'gRMS (lateral and axial)', lat: 'Lateral gRMS', ax: 'Axial gRMS', g: 'Shock peak (g)', gax: 'Axial shock peak (g)', counts: 'Cumulative counts >50 g', cps: 'Counts per second >50 g', vibtor: 'Torsional vibration (ft.lbf)' };
+
+  function limitsTable(group) {
+    if (group === 'iwob') return el('p', { class: 'small muted', text: 'The guidelines give severity levels only, with no cumulative limit, so there is no pass/fail.' });
+    var body = el('tbody');
+    C.GROUPS[group].measures.forEach(function (m) {
+      function cell(d) {
+        if (!d) return '–';
+        if (d.type === 'counter') return num(d.limit) + ' counts (Medium from ' + num(d.mediumMark) + ')';
+        var lim = d.type === 'count' ? d.limit + ' counts' : d.limit >= 3600 ? d.limit / 3600 + ' h' : d.limit / 60 + ' min';
+        return '>' + d.threshold + ' ' + m.unit + ' · ' + lim;
+      }
+      body.appendChild(el('tr', null, el('th', { scope: 'row', text: m.label }), el('td', { text: cell(m.M) }), el('td', { text: cell(m.H) })));
+    });
+    return el('div', { class: 'scroll' }, el('table', null,
+      el('thead', null, el('tr', null, el('th', { text: 'Measurement' }), el('th', { text: 'Medium' }), el('th', { text: 'High' }))), body));
+  }
+
+  function renderTools() {
+    var list = clear($('toolList'));
+    var detected = las ? C.detectTools(las) : [];
+    allTools().forEach(function (t) {
+      var box = el('input', { type: 'checkbox', checked: state.selected.indexOf(t.id) >= 0 });
+      box.addEventListener('change', function () { setSelected(t.id, this.checked); renderTools(); recompute(); var again = document.querySelector('[data-tool="' + t.id + '"]'); if (again) again.focus(); });
+      box.setAttribute('data-tool', t.id);
+      list.appendChild(el('label', { class: 'check' }, box, el('span', { text: t.name + (detected.indexOf(t.id) >= 0 ? ' (in file)' : '') })));
+    });
+
+    var wrap = clear($('toolConfig'));
+    selectedIds().forEach(function (id) {
+      var meta = allTools().filter(function (t) { return t.id === id; })[0];
+      var def = C.toolDefinition(toolConfig(id));
+      var block = el('div', { class: 'cfg' }, el('h3', { text: def.name }));
+      if (meta.note) block.appendChild(el('p', { class: 'small muted', text: meta.note }));
+      var row = el('div', { class: 'row' });
+      if (def.group !== 'iwob') {
+        var gsel = el('select');
+        Object.keys(C.GROUPS).forEach(function (g) {
+          if (g !== 'iwob') gsel.appendChild(el('option', { value: g, selected: g === def.group, text: C.GROUPS[g].label }));
+        });
+        gsel.addEventListener('change', function () { state.groups[id] = this.value; save(); renderTools(); recompute(); });
+        row.appendChild(el('label', { class: 'field' }, el('span', { text: 'Mounting group' }), gsel));
+      } else {
+        var ssel = el('select');
+        Object.keys(C.IWOB_BOUNDS).forEach(function (s) { ssel.appendChild(el('option', { value: s, selected: s === def.size, text: s + ' in' })); });
+        ssel.addEventListener('change', function () { state.sizes[id] = this.value; save(); recompute(); });
+        row.appendChild(el('label', { class: 'field' }, el('span', { text: 'Tool size' }), ssel));
+      }
+      if (las) {
+        var auto = C.autoMatch(las, toolConfig(id));
+        C.slotsOfGroup(def.group).forEach(function (slot) {
+          var current = (perFile.mapping[id] || {})[slot];
+          var sel = el('select');
+          sel.appendChild(el('option', { value: 'auto', text: 'Auto: ' + (auto[slot].length ? auto[slot].map(channelName).join(', ') : 'not found') }));
+          sel.appendChild(el('option', { value: 'none', text: 'Do not use' }));
+          las.curves.forEach(function (c) {
+            if (/^(TIME|TIME_1900|DEPTH|DEPT)$/.test(c.mnem)) return;
+            sel.appendChild(el('option', { value: 'k:' + c.key, text: channelName(c.key) }));
+          });
+          sel.value = current === '' ? 'none' : current && las.data[current] ? 'k:' + current : 'auto';
+          sel.addEventListener('change', function () {
+            var m = perFile.mapping[id] || (perFile.mapping[id] = {});
+            if (this.value === 'auto') delete m[slot];
+            else m[slot] = this.value === 'none' ? '' : this.value.slice(2);
+            recompute();
+          });
+          row.appendChild(el('label', { class: 'field' }, el('span', { text: SLOT_LABEL[slot] + ' channel' }), sel));
+        });
+      }
+      block.appendChild(row);
+      block.appendChild(limitsTable(def.group));
+      if (meta.custom) block.appendChild(el('button', { type: 'button', class: 'link', text: 'Remove this tool', onclick: function () {
+        state.custom = state.custom.filter(function (c) { return c.id !== id; });
+        state.selected = state.selected.filter(function (x) { return x !== id; });
+        delete perFile.mapping[id]; delete state.groups[id];
+        save(); renderTools(); recompute();
+      } }));
+      wrap.appendChild(block);
+    });
+  }
+
+  function channelName(key) {
+    var i = key.indexOf('|');
+    return key.slice(0, i) + (key.slice(i + 1) ? ' (' + key.slice(i + 1) + ')' : '');
+  }
+
+  /* ---------- compute ---------- */
+
+  function compute(o) {
+    var source = $('stickSource').options.length ? $('stickSource').value : undefined;
+    return {
+      stick: C.evaluateStick(las, o, source),
+      tools: selectedIds().map(function (id) { return C.evaluateTool(las, toolConfig(id), o); })
+    };
+  }
+  function flat(m) {
+    var out = [];
+    m.stick.criteria.forEach(function (c) { out.push({ owner: 'Stick/slip', c: c }); });
+    m.tools.forEach(function (t) { t.criteria.forEach(function (c) { out.push({ owner: t.name, c: c }); }); });
+    return out;
+  }
+
+  function recompute() {
+    if (!las) return;
+    hideTip();
+    var o = options(), bad = las.depth && o.from !== null && o.to !== null && o.from > o.to;
+    $('rangeError').hidden = !bad;
+    $('computed').hidden = $('chartPanel').hidden = !!bad;
+    $('verdict').hidden = !!bad;
+    $('rangeNote').textContent = !las.depth ? 'This file has no DEPTH channel: the whole file is computed and the depth filter is off.' : '';
+    renderSettingsNote();
+    if (bad) {
+      model = null;
+      $('rangeError').textContent = 'Depth "from" (' + o.from + ') is greater than "to" (' + o.to + '). Fix the range to compute.';
+      return;
+    }
+    model = compute(o);
+    model.opts = o;
+    model.altCap = o.cap === 140 ? 300 : 140;
+    var alt = compute(options(model.altCap)), altById = {};
+    flat(alt).forEach(function (x) { altById[x.c.id] = x.c; });
+    model.altById = altById;
+    model.unchecked = C.uncheckedChannels(las, model.tools);
+    // other stick/slip sources are not evaluated, so they count as unchecked too
+    las.curves.forEach(function (c) { if (c.mnem === 'STICKRATIO' && c.key !== model.stick.channels.ratio) model.unchecked.push(c.key); });
+    renderVerdict();
+    renderBoard();
+    renderWarnings();
+    renderCritSelect();
+    renderCharts();
+  }
+
+  function flips(c) {
+    var a = model.altById[c.id];
+    return a && c.hasData && (a.status === 'out') !== (c.status === 'out') ? a : null;
+  }
+  function closeToLine(c) { return c.hasData && c.type !== 'counter' && c.used > 0 && Math.abs(c.used - c.limit) <= 0.05 * c.limit; }
+
+  /* ---------- non-default settings ---------- */
+
+  function cutoffValue(mnem) { return state.fullScale[mnem] !== undefined ? state.fullScale[mnem] : C.DEFAULTS.fullScale[mnem]; }
+
+  function nonDefaults() {
+    var list = [];
+    function toolName(id) { return C.toolDefinition(toolConfig(id)).name; }
+    selectedIds().forEach(function (id) {
+      var base = C.toolDefinition({ id: id }).group, group = state.groups[id];
+      if (group && group !== base) list.push(toolName(id) + ': mounting group changed to ' + C.GROUPS[group].label);
+      var m = perFile.mapping[id] || {};
+      Object.keys(m).forEach(function (slot) {
+        list.push(toolName(id) + ': ' + SLOT_LABEL[slot] + ' mapping ' + (m[slot] === '' ? 'set to none' : 'set to ' + channelName(m[slot])));
+      });
+      if (state.sizes[id] && state.sizes[id] !== '6.75') list.push(toolName(id) + ': size ' + state.sizes[id] + ' in');
+    });
+    if (state.cap !== C.DEFAULTS.cap) list.push('Hold limit ' + state.cap + ' s (default ' + C.DEFAULTS.cap + ' s)');
+    if (!state.rotatingOnly) list.push('Non-rotating rows are being counted');
+    if (!state.excludeFullScale) list.push('Orbit full-scale readings are not excluded');
+    Object.keys(C.DEFAULTS.fullScale).forEach(function (k) {
+      if (cutoffValue(k) !== C.DEFAULTS.fullScale[k]) list.push('Full-scale cutoff ' + k + ' ≥' + cutoffValue(k) + ' (default ≥' + C.DEFAULTS.fullScale[k] + ')');
+    });
+    if ($('stickSource').selectedIndex > 0) list.push('Stick/slip source changed to ' + $('stickSource').value);
+    C.detectTools(las).forEach(function (id) {
+      if (state.selected.indexOf(id) < 0) list.push(toolName(id) + ' is in the file but not selected');
+    });
+    return list;
+  }
+
+  function renderSettingsNote() {
+    var box = clear($('settingsNote')), list = nonDefaults();
+    box.hidden = !list.length;
+    if (!list.length) return;
+    var ul = el('ul');
+    list.forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+    box.appendChild(el('h2', { text: 'Non-default settings in use' }));
+    box.appendChild(ul);
+    box.appendChild(el('button', { type: 'button', id: 'resetSettings', text: 'Reset to defaults', onclick: resetSettings }));
+  }
+
+  function resetSettings() {
+    state.groups = {}; state.sizes = {}; state.fullScale = {};
+    state.cap = C.DEFAULTS.cap; state.rotatingOnly = true; state.excludeFullScale = true;
+    perFile = { mapping: {}, unselected: [] };
+    selectDetected();
+    save();
+    $('cap').value = state.cap;
+    $('rotatingOnly').checked = $('excludeFullScale').checked = true;
+    Object.keys(C.DEFAULTS.fullScale).forEach(function (k) { document.querySelector('[data-cutoff="' + k + '"]').value = cutoffValue(k); });
+    if ($('stickSource').options.length) $('stickSource').selectedIndex = 0;
+    renderTools();
+    recompute();
+    $('pick').focus();
+  }
+
+  /* ---------- verdict and board ---------- */
+
+  function items() {
+    return [{ name: 'Stick/slip', status: model.stick.status, id: 'card-stick' }].concat(model.tools.map(function (t, i) {
+      return { name: t.name, status: t.status, incomplete: t.incomplete, id: 'card-' + i };
+    }));
+  }
+
+  function renderVerdict() {
+    var list = items(), overall = C.pageStatus(model.stick.status, model.tools, model.unchecked);
+    var names = function (s) { return list.filter(function (x) { return x.status === s; }).map(function (x) { return x.name; }); };
+    var judged = model.tools.filter(function (t) { return t.group !== 'iwob'; });
+    var head, sub, mark = overall;
+    if (overall === 'out') {
+      var n = names('out').length;
+      head = 'OUT OF SPEC: ' + n + (n === 1 ? ' item' : ' items');
+      sub = names('out').indexOf('Stick/slip') >= 0 ? 'Stick/slip is over its limit, which affects every tool in the BHA.' : 'A limit has been exceeded.';
+    } else if (overall === 'near') { head = 'Near limit'; sub = '80% or more of a limit is used: ' + names('near').join(', ') + '.'; }
+    else if (overall === 'ok') { head = 'In spec'; sub = 'Every criterion of the selected tools has data and is below 80% of its limit.'; }
+    else {
+      head = 'Not confirmed';
+      mark = 'unconfirmed';
+      sub = !judged.length ? 'No tool with a pass/fail limit is selected.'
+        : overall === 'unconfirmed' ? 'Excluded, missing or doubtful readings could change a result, so this cannot be called a pass.'
+        : 'Nothing is shown over limit, but data is missing or cannot be assessed, so this cannot be called a pass.';
+    }
+    var partial = list.filter(function (x) { return x.incomplete || x.status === 'nodata'; });
+    if (partial.length && (overall === 'out' || overall === 'near')) sub += ' Data is incomplete for ' + partial.length + (partial.length === 1 ? ' item.' : ' items.');
+    var fragile = flat(model).some(function (x) { return flips(x.c) || closeToLine(x.c); });
+
+    var chips = el('ul');
+    list.forEach(function (x) {
+      chips.appendChild(el('li', null, el('button', { type: 'button', class: 'link', onclick: function () {
+        var card = $(x.id); if (card) { card.scrollIntoView({ block: 'start' }); card.focus(); }
+      } }, badge(x.status), ' ' + x.name)));
+    });
+    var extra = [];
+    if (model.unchecked.length) extra.push('Not checked (no selected tool evaluates these): ' + model.unchecked.map(channelName).join(', '));
+    model.tools.forEach(function (t) {
+      if (t.group === 'iwob' && t.highSeconds > 0) extra.push(t.name + ': ' + num(t.highSeconds / 60, 1) + ' min in High or Severe torsional vibration');
+    });
+    var reasons = {}, order = [];
+    flat(model).forEach(function (x) {
+      if (!x.c.reason) return;
+      if (!reasons[x.c.reason]) { reasons[x.c.reason] = []; order.push(x.c.reason); }
+      var who = x.owner + (x.c.key ? ' ' + x.c.key.split('|')[0] : '');
+      if (reasons[x.c.reason].indexOf(who) < 0) reasons[x.c.reason].push(who);
+    });
+    order.forEach(function (r) { extra.push('Cannot be a pass, ' + r + ': ' + reasons[r].join(', ')); });
+    var stoppedOn = {};
+    flat(model).forEach(function (x) { if (x.c.stoppedAbove) stoppedOn[x.c.key] = Math.max(stoppedOn[x.c.key] || 0, x.c.stoppedAbove); });
+    var stoppedKeys = Object.keys(stoppedOn);
+    if (stoppedKeys.length) extra.push('Readings above a threshold not counted because surface RPM < 5 (check if sliding with a motor): ' + stoppedKeys.map(function (k) { return num(stoppedOn[k]) + ' on ' + channelName(k); }).join(', '));
+    var o = model.opts;
+    var scope = las.depth ? 'Depth ' + (o.from !== null ? num(o.from) : 'start') + '–' + (o.to !== null ? num(o.to) : 'end') + (las.depthUnit ? ' ' + las.depthUnit : '') : 'Whole file';
+    var box = clear($('verdict'));
+    box.appendChild(el('div', { class: 'verdict s-' + mark },
+      el('div', { class: 'mark', 'aria-hidden': 'true', text: STATUS[mark].icon }),
+      el('div', { class: 'text' },
+        el('p', { class: 'big', text: head }),
+        el('p', { text: sub }),
+        chips,
+        extraBlock(extra),
+        fragile ? el('p', { style: 'margin-top:8px', text: '⚠ Some results are close to the line or change with the hold limit. See Warnings.' }) : null,
+        el('p', { class: 'small muted', text: scope + '. Readings held at most ' + o.cap + ' s.' }))));
+  }
+
+  function extraBlock(lines) {
+    if (!lines.length) return null;
+    var box = el('div', { style: 'margin-top:8px; overflow-wrap:anywhere' });
+    lines.forEach(function (t) { box.appendChild(el('p', { text: '⚠ ' + t })); });
+    return box;
+  }
+
+  function barFor(c, title) {
+    var max = Math.max(c.used, c.limit), pct = function (v) { return (100 * v / max) + '%'; };
+    var s = svg('svg', { class: 'bar s-' + c.status, role: 'img' },
+      svg('rect', { class: 'track', x: 0, y: 4, width: '100%', height: 14, rx: 2 }),
+      c.used > 0 ? svg('rect', { class: 'fill', x: 0, y: 4, width: pct(c.used), height: 14, rx: 2 }) : null,
+      svg('line', { class: 'near', x1: pct(c.limit * 0.8), x2: pct(c.limit * 0.8), y1: 4, y2: 18 }),
+      svg('line', { class: 'lim', x1: pct(c.limit), x2: pct(c.limit), y1: 0, y2: 22 }));
+    tipFor(s, title + '\n' + (c.status === 'unassessable' ? 'Cannot be assessed, limit ' + limitText(c) : c.hasData ? amount(c, c.used) + ' / ' + limitText(c) + ' (' + num(c.percent) + '%)' : 'No data') + '\n' + STATUS[c.status].label + '\nSolid line = limit, dashed = 80%');
+    return s;
+  }
+
+  function critRow(c, owner) {
+    var title = owner + ': ' + critTitle(c);
+    var fig = el('div', { class: 'fig' });
+    if (!c.hasData) {
+      fig.appendChild(el('span', { text: 'No data' }));
+      fig.appendChild(el('small', { text: 'Limit ' + limitText(c) }));
+    } else {
+      fig.appendChild(el('span', { text: amount(c, c.used) + ' / ' + limitText(c) }));
+      var rest = c.over > 0
+        ? 'Over by ' + amount(c, c.over) + ' ' + unitFor(c) + ' (0 left)'
+        : amount(c, c.remaining) + ' ' + unitFor(c) + ' left' + (c.status === 'unconfirmed' ? ' (unconfirmed)' : '');
+      fig.appendChild(el('small', { text: c.status === 'unassessable' ? 'Remaining unknown' : rest + ', ' + num(c.percent) + '% used' }));
+    }
+    var notes = [];
+    if (c.cross) notes.push('First over ' + fmtTime(c.cross.t) + (c.cross.depth === null || isNaN(c.cross.depth) ? '' : ' at ' + depthText(c.cross.depth)));
+    if (c.type === 'counter') {
+      if (c.lastValue !== null && c.lastValue !== undefined) notes.push('Last counter value ' + num(c.lastValue));
+      if (c.used >= c.mediumMark && c.status !== 'out') notes.push('In the Medium risk band (≥' + num(c.mediumMark) + ')');
+    }
+    if (c.unclassifiedSeconds > 0) notes.push(num(c.unclassifiedSeconds / 60, 1) + ' min could not be classified (no CRPM)');
+    var a = flips(c);
+    if (a) notes.push('⚠ With a ' + model.altCap + ' s hold limit: ' + amount(c, a.used) + ' ' + unitFor(c) + ', ' + STATUS[a.status].label);
+    else if (closeToLine(c)) notes.push('⚠ Within 5% of the limit');
+    if (c.reason) notes.push('Cannot be a pass: ' + c.reason);
+    if (c.status === 'unassessable') {
+      notes.push('The full-scale value is at or below this threshold, so it cannot be assessed' + (c.excluded ? ' (' + num(c.excluded) + ' full-scale readings excluded)' : ''));
+    } else if (c.unexcluded) {
+      notes.push(num(c.excluded) + ' full-scale readings excluded: ' + amount(c, c.used) + ' ' + unitFor(c) + '. Without the exclusion: ' + amount(c, c.unexcluded.used) + ' ' + unitFor(c) + ' (' + STATUS[c.unexcluded.status].label + ')');
+    }
+    return el('div', { class: 'crit' },
+      el('div', { class: 'name' },
+        el('button', { type: 'button', class: 'link', title: 'Show in charts', text: critTitle(c), onclick: function () {
+          critId = c.id; $('critSelect').value = c.id; renderCharts(); $('chartPanel').scrollIntoView();
+        } }),
+        el('div', null, badge(c.status))),
+      barFor(c, title),
+      fig,
+      notes.length ? el('div', { class: 'note', text: notes.join('. ') }) : null);
+  }
+
+  function renderBoard() {
+    var board = clear($('board'));
+    var s = model.stick;
+    var card = el('section', { class: 'tool s-' + s.status, id: 'card-stick', tabindex: '-1' },
+      el('div', { class: 'head' }, badge(s.status), el('h2', { style: 'margin:0', text: 'Stick/slip' }),
+        el('span', { class: 'muted', text: 'Applies to every tool in the BHA. ' + (s.channels.ratio ? channelName(s.channels.ratio) : 'No STICKRATIO channel') })),
+      el('p', { class: 'small muted', text: 'Thresholds by CRPM (Medium / High): below 100 = 100 / 150%, 100–200 = 75 / 125%, above 200 = 50 / 100%.' }));
+    if (s.scaleSuspect) card.appendChild(el('p', { class: 'small', text: '⚠ STICKRATIO is about 100 times smaller than STICK / (2 × CRPM). It looks like a fraction, not a percentage, so this cannot be confirmed.' }));
+    s.criteria.forEach(function (c) { card.appendChild(critRow(c, 'Stick/slip')); });
+    board.appendChild(card);
+
+    model.tools.forEach(function (t, i) {
+      var sec = el('section', { class: 'tool s-' + t.status, id: 'card-' + i, tabindex: '-1' },
+        el('div', { class: 'head' }, badge(t.status), el('h2', { style: 'margin:0', text: t.name }),
+          el('span', { class: 'muted', text: C.GROUPS[t.group].label + (t.group === 'iwob' ? ', ' + t.size + ' in' : '') })));
+      if (s.status === 'out') sec.appendChild(el('p', { class: 'small', text: '✕ BHA stick/slip is also over its limit.' }));
+      if (t.group === 'iwob') sec.appendChild(iwobTable(t));
+      else {
+        if (t.incomplete) sec.appendChild(el('p', { class: 'small', text: 'Incomplete. Missing: ' + t.missing.join(', ') }));
+        t.criteria.forEach(function (c) { sec.appendChild(critRow(c, t.name)); });
+      }
+      if (t.info.length) {
+        sec.appendChild(el('p', { class: 'small muted', style: 'margin:8px 0 0', text: 'For information (no matching guideline limit): ' + t.info.map(function (x) {
+          return channelName(x.key) + ' max ' + (x.max === null ? '–' : num(x.max, x.max % 1 ? 1 : 0)) + ' (' + num(x.n) + ' readings)';
+        }).join(', ') }));
+      }
+      board.appendChild(sec);
+    });
+  }
+
+  function iwobTable(t) {
+    if (t.status === 'nodata') return el('p', { text: 'No torsional vibration data. A channel can be mapped in the tool panel.' });
+    var b = t.bounds, ranges = ['< ' + num(b[0]), num(b[0]) + '–' + num(b[1]), num(b[1]) + '–' + num(b[2]), '> ' + num(b[2])];
+    var head = el('tr', null, el('th', { text: 'Level' }), el('th', { text: 'Range' }));
+    t.channels.forEach(function (c) { head.appendChild(el('th', { text: channelName(c.key) })); });
+    var body = el('tbody');
+    t.levels.forEach(function (l, i) {
+      var row = el('tr', null, el('th', { scope: 'row', text: l.name }), el('td', { text: ranges[i] + ' ft.lbf' }));
+      t.channels.forEach(function (c) { row.appendChild(el('td', { text: num(c.levels[i].seconds / 60, 1) + ' min' })); });
+      body.appendChild(row);
+    });
+    return el('div', { class: 'scroll' }, el('table', null, el('thead', null, head), body));
+  }
+
+  /* ---------- warnings ---------- */
+
+  function renderWarnings() {
+    var w = [], o = model.opts, i;
+    var rotatingSeconds = 0, nullDepth = 0;
+    for (i = 0; i < las.n; i++) {
+      if (las.depth && isNaN(las.depth[i])) nullDepth++;
+      if (C.inDepth(las, o, i) && C.rotating(las, o, i)) rotatingSeconds += i + 1 < las.n ? las.t[i + 1] - las.t[i] : las.medianStep;
+    }
+    if (!las.rpm) w.push('No surface RPM: every row is counted because non-rotating time cannot be separated.');
+    if (!las.depth) w.push('No DEPTH channel: the whole file is computed.');
+    if (nullDepth) w.push('Rows without a depth value (not counted): ' + num(nullDepth) + '.');
+    if (las.badRows) w.push('Rows skipped (wrong column count or time): ' + num(las.badRows) + '.');
+    if (las.negativeValues) w.push(num(las.negativeValues) + ' negative RPM, stick or shock/vibration values rejected as invalid.');
+    if (las.duplicateRows) w.push('Exact duplicate rows dropped: ' + num(las.duplicateRows) + '.');
+    if (las.unsortedRows) w.push('Rows were not in time order (' + num(las.unsortedRows) + ' backward steps) and have been sorted.');
+
+    if (model.unchecked.length) w.push('Channels not checked by any selected tool: ' + model.unchecked.map(channelName).join(', '));
+    C.detectTools(las).forEach(function (id) {
+      if (state.selected.indexOf(id) < 0) w.push(C.toolDefinition({ id: id }).name + ' is in the file but not selected, so it is not checked.');
+    });
+    if (model.stick.ceiling) w.push('STICK hit its ceiling of ' + C.STICK_CEILING + ' in ' + num(model.stick.ceiling) + ' readings. Real stick/slip may be worse than computed (not excluded).');
+    if (model.stick.scaleSuspect) w.push('STICKRATIO appears to be on the wrong scale (about 100 times smaller than STICK / (2 × CRPM)). Check the channel.');
+    if (model.stick.status === 'nodata') w.push('Stick/slip: no data in this range.');
+    model.tools.forEach(function (t) {
+      if (t.group === 'iwob') {
+        if (t.highSeconds > 0) w.push(t.name + ': ' + num(t.highSeconds / 60, 1) + ' min in High or Severe torsional vibration.');
+      }
+      if (t.status === 'nodata') w.push(t.name + ': no shock/vibration data, so it cannot be checked (this is not a pass).');
+      else if (t.incomplete) w.push(t.name + ': missing ' + t.missing.join(', '));
+      if (t.group === 'single' && t.criteria.some(function (c) { return c.slot === 'cps' && c.key; })) w.push(t.name + ': SHKR is valid here only if the tool counts shocks above 50 g. Confirm the tool setup.');
+      t.criteria.forEach(function (c) {
+        if (c.type !== 'counter' || !c.key) return;
+        w.push(t.name + ': cumulative counts use only the increase inside the selected range, not counts accumulated before it.');
+        if (c.lastValue > c.mediumMark) w.push(t.name + ': the absolute counter reads ' + num(c.lastValue) + ', above the ' + (c.lastValue > c.limit ? num(c.limit) + ' High limit' : num(c.mediumMark) + ' Medium limit') + '. Check the counts accumulated on this tool.');
+      });
+    });
+
+    var stopped = {};
+    flat(model).forEach(function (x) {
+      // the lowest threshold of a channel gives the largest count
+      if (x.c.stoppedAbove) stopped[x.c.key] = Math.max(stopped[x.c.key] || 0, x.c.stoppedAbove);
+    });
+    Object.keys(stopped).forEach(function (key) {
+      w.push('Readings above a threshold not counted because surface RPM < 5: ' + num(stopped[key]) + ' on ' + channelName(key) + '.');
+    });
+
+    var all = flat(model), seen = {}, gaps = [], peaks = [], excluded = [], verdictNotes = [];
+    all.forEach(function (x) {
+      var c = x.c;
+      if (!c.key) return;
+      var name = channelName(c.key);
+      if (!seen['gap' + c.key] && c.gapSeconds >= 60 && rotatingSeconds) {
+        seen['gap' + c.key] = true;
+        gaps.push(name + ' ' + num(c.gapSeconds / 60) + ' min (' + num(100 * c.gapSeconds / rotatingSeconds) + '%)');
+      }
+      if (c.type === 'count' && !seen['peak' + c.key]) {
+        seen['peak' + c.key] = true;
+        var gap = readingInterval(c.key);
+        if (gap > 20) peaks.push(name + ' every ~' + num(gap) + ' s');
+      }
+      if (c.excluded > 0 && !seen['fs' + c.key]) {
+        seen['fs' + c.key] = true;
+        excluded.push(name + ' ' + num(c.excluded));
+      }
+    });
+    all.forEach(function (x) {
+      var c = x.c, a = flips(c);
+      if (c.status === 'unconfirmed' && c.unexcluded) verdictNotes.push('Not confirmed: ' + x.owner + ', ' + critTitle(c) + '. ' + num(c.excluded) + ' readings excluded: ' + amount(c, c.used) + ' ' + unitFor(c) + '; without the exclusion ' + amount(c, c.unexcluded.used) + ' ' + unitFor(c) + ' (' + STATUS[c.unexcluded.status].label + ').');
+      if (a) verdictNotes.push('Depends on the hold limit: ' + x.owner + ', ' + critTitle(c) + '. At ' + o.cap + ' s: ' + amount(c, c.used) + ' ' + unitFor(c) + ' (' + STATUS[c.status].label + '). At ' + model.altCap + ' s: ' + amount(c, a.used) + ' ' + unitFor(c) + ' (' + STATUS[a.status].label + ').');
+      if (closeToLine(c)) verdictNotes.push('Very close to the line: ' + x.owner + ', ' + critTitle(c) + ' = ' + amount(c, c.used) + ' / ' + limitText(c) + ' (within 5%).');
+    });
+    if (excluded.length) w.unshift('Full-scale readings excluded in the selected range: ' + excluded.join(', ') + '.');
+    w = verdictNotes.concat(w);
+    if (gaps.length) w.push('Telemetry gaps (of ' + num(rotatingSeconds / 60) + ' counted min with no usable value; real time above threshold may be higher): ' + gaps.join(', ') + '.');
+    if (peaks.length) w.push('A peak reading counts once, so the real number of shocks may be higher: ' + peaks.join(', ') + '.');
+
+    var box = clear($('warnings'));
+    box.appendChild(el('h2', { text: 'Warnings (' + w.length + ')' }));
+    if (!w.length) box.appendChild(el('p', { class: 'muted', text: 'No warnings.' }));
+    else box.appendChild(el('ul', null));
+    w.forEach(function (t) { box.lastChild.appendChild(el('li', { text: t })); });
+  }
+
+  function readingInterval(key) {
+    var v = las.data[key], last = null, gaps = [];
+    for (var k = 0; k < las.n; k++) {
+      if (isNaN(v[k])) continue;
+      if (last !== null) gaps.push(las.t[k] - last);
+      last = las.t[k];
+    }
+    if (!gaps.length) return 0;
+    gaps.sort(function (a, b) { return a - b; });
+    return gaps[Math.floor(gaps.length / 2)];
+  }
+
+  /* ---------- charts ---------- */
+
+  function renderCritSelect() {
+    var sel = clear($('critSelect')), all = flat(model).filter(function (x) { return x.c.key; });
+    all.forEach(function (x) { sel.appendChild(el('option', { value: x.c.id, text: x.owner + ': ' + critTitle(x.c) })); });
+    if (!all.some(function (x) { return x.c.id === critId; })) {
+      var best = all.slice().sort(function (a, b) { return (b.c.status === 'out') - (a.c.status === 'out') || b.c.percent - a.c.percent; })[0];
+      critId = best ? best.c.id : null;
+    }
+    sel.value = critId || '';
+  }
+  $('critSelect').addEventListener('change', function () { critId = this.value; renderCharts(); });
+
+  function niceStep(span, n) {
+    var raw = span / n || 1, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  }
+  function ticks(lo, hi, n) {
+    var s = niceStep(hi - lo, n), out = [];
+    for (var v = Math.ceil(lo / s - 1e-9) * s; v <= hi + s * 1e-6; v += s) out.push(Math.round(v * 1000) / 1000 || 0);
+    return out;
+  }
+
+  /* Pointer, touch and arrow-key access to the nearest point of a plot. */
+  function explore(node, points, label) {
+    if (!points.length) return;
+    var mark = svg('circle', { class: 'cursor', r: 7, visibility: 'hidden' });
+    node.appendChild(mark);
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-label', label + '. Use the arrow keys to read point by point.');
+    var at = -1;
+    function select(i, announce) {
+      at = i;
+      var p = points[i], r = node.getBoundingClientRect();
+      mark.setAttribute('cx', p.x); mark.setAttribute('cy', p.y); mark.setAttribute('visibility', 'visible');
+      showTip(p.tip, r.left + p.x, r.top + p.y);
+      if (announce) $('live').textContent = p.tip;
+    }
+    function pointer(e) {
+      var r = node.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = 0, bd = Infinity;
+      for (var i = 0; i < points.length; i++) {
+        var d = Math.pow(points[i].x - x, 2) + Math.pow(points[i].y - y, 2);
+        if (d < bd) { bd = d; best = i; }
+      }
+      select(best);
+    }
+    function off() { hideTip(); mark.setAttribute('visibility', 'hidden'); }
+    node.addEventListener('pointermove', pointer);
+    node.addEventListener('pointerdown', pointer);
+    node.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') off(); });
+    node.addEventListener('blur', off);
+    node.addEventListener('keydown', function (e) {
+      var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 10, PageUp: -10 }[e.key];
+      if (e.key === 'Home') step = -points.length;
+      if (e.key === 'End') step = points.length;
+      if (step === undefined) return;
+      e.preventDefault();
+      select(Math.max(0, Math.min(points.length - 1, (at < 0 ? 0 : at) + step)), true);
+    });
+  }
+
+  function shape(cls, x, y) {
+    if (cls === 'low') return svg('circle', { class: cls, cx: x, cy: y, r: 3 });
+    if (cls === 'med') return svg('path', { class: cls, d: 'M' + x + ' ' + (y - 5) + 'l5 9h-10z' });
+    if (cls === 'high') return svg('path', { class: cls, d: 'M' + (x - 4.5) + ' ' + (y - 4.5) + 'h9v9h-9z' });
+    return svg('path', { class: cls, d: 'M' + (x - 3.5) + ' ' + (y - 3.5) + 'l7 7m0-7l-7 7' });
+  }
+
+  function renderLegend() {
+    var box = clear($('depthLegend'));
+    [['low', 'Low'], ['med', 'Medium'], ['high', 'High'], ['skip', 'Not counted (stopped, full scale or CRPM unknown)']].forEach(function (d) {
+      var icon = svg('svg', { width: 14, height: 14, 'aria-hidden': 'true' }, shape(d[0], 7, 7));
+      var wrap = el('span', { class: 'chart', style: 'margin:0' }, icon);
+      icon.style.width = '14px';
+      box.appendChild(el('span', null, wrap, d[1]));
+    });
+  }
+
+  function selected() {
+    var hit = flat(model).filter(function (x) { return x.c.id === critId; })[0];
+    return hit || null;
+  }
+
+  function renderCharts() {
+    hideTip();
+    var hit = model && selected();
+    var depthBox = clear($('depthChart')), cumBox = clear($('cumChart'));
+    clear($('exceedTable')); $('depthNote').textContent = ''; $('cumNote').textContent = '';
+    renderLegend();
+    if (!hit) { depthBox.appendChild(el('p', { class: 'muted', text: 'No channel to show.' })); return; }
+    drawDepth(depthBox, hit);
+    drawCumulative(cumBox, hit);
+  }
+
+  function drawDepth(box, hit) {
+    var c = hit.c, o = model.opts, values = las.data[c.key];
+    var isStick = c.slot === 'stick', counter = c.type === 'counter';
+    var curve = las.curves.filter(function (x) { return x.key === c.key; })[0];
+    var fsValue = o.excludeFullScale && /ORBIT/i.test(curve.tool) ? (o.fullScale[curve.mnem] !== undefined ? o.fullScale[curve.mnem] : C.DEFAULTS.fullScale[curve.mnem]) : undefined;
+    var pair = flat(model).filter(function (x) { return x.owner === hit.owner && x.c.slot === c.slot && x.c.key === c.key; }).map(function (x) { return x.c; });
+    var thr = {};
+    pair.forEach(function (p) { thr[p.level] = p.threshold; });
+    var unit = isStick ? '%' : counter ? 'counts' : c.thresholdUnit;
+    var useDepth = !!las.depth;
+    var data = [], bands = {}, maxV = 0, minY = Infinity, maxY = -Infinity, k;
+    for (k = 0; k < las.n; k++) {
+      var v = values[k];
+      if (isNaN(v) || !C.inDepth(las, o, k)) continue;
+      var y = useDepth ? las.depth[k] : las.t[k], cls = 'low', t = thr;
+      if (isStick) {
+        t = model.stick.crpm[k] === null ? null : C.stickThresholds(model.stick.crpm[k]);
+        if (t) bands[t.M + '/' + t.H] = t;
+      }
+      var skipped = !C.rotating(las, o, k) ? 'not rotating' : fsValue !== undefined && v >= fsValue - 1e-3 ? 'full scale' : '';
+      // without CRPM only values outside every band can be classified
+      if (isStick && !t && !skipped) {
+        if (v > C.STICK_BOUNDS.H[1] + 1e-3) t = { M: C.STICK_BOUNDS.M[1], H: C.STICK_BOUNDS.H[1] };
+        else if (v <= C.STICK_BOUNDS.M[0] + 1e-3) t = { M: C.STICK_BOUNDS.M[0], H: C.STICK_BOUNDS.H[0] };
+        else skipped = 'CRPM unknown';
+      }
+      if (skipped) cls = 'skip';
+      else if (counter) cls = 'low';
+      else if (t && t.H !== undefined && v > t.H + 1e-3) cls = 'high';
+      else if (t && t.M !== undefined && v > t.M + 1e-3) cls = 'med';
+      data.push({ k: k, v: v, y: y, cls: cls, skipped: skipped, t: t });
+      if (v > maxV) maxV = v;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    $('depthTitle').textContent = (useDepth ? 'Value against depth: ' : 'Value against time: ') + channelName(c.key);
+    if (!data.length) { box.appendChild(el('p', { class: 'muted', text: 'No readings in the selected range.' })); return; }
+
+    var lines = [];
+    if (isStick) {
+      var names = { '100/150': '<100', '75/125': '100–200', '50/100': '>200' };
+      Object.keys(bands).forEach(function (key) {
+        lines.push({ v: bands[key].H, label: 'High ' + bands[key].H + '% (CRPM ' + names[key] + ')' });
+        lines.push({ v: bands[key].M, medium: true, label: 'Med ' + bands[key].M + '% (CRPM ' + names[key] + ')' });
+      });
+      $('depthNote').textContent = 'Dashed lines are High thresholds, dotted lines Medium. Both change with CRPM; each point is coloured and shaped by the thresholds in force at that time.';
+    } else if (!counter) {
+      if (thr.M !== undefined) lines.push({ v: thr.M, medium: true, label: 'Med ' + thr.M });
+      if (thr.H !== undefined) lines.push({ v: thr.H, label: 'High ' + thr.H });
+    }
+    var top = maxV;
+    lines.forEach(function (l) { top = Math.max(top, l.v * 1.15); });
+    if (isStick) top = Math.min(top, 400);
+    top = top || 1;
+
+    var W = Math.max(280, box.clientWidth), H = 460, L = 58, R = 14, T = 16 + lines.length * 14, B = 36;
+    if (maxY === minY) { minY -= 1; maxY += 1; }
+    var X = function (v) { return L + Math.min(v, top) / top * (W - L - R); };
+    var Y = function (y) { return T + (y - minY) / (maxY - minY) * (H - T - B); };
+    var s = svg('svg', { height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img' });
+    ticks(0, top, W < 420 ? 4 : 6).forEach(function (v) {
+      s.appendChild(svg('line', { class: 'grid', x1: X(v), x2: X(v), y1: T, y2: H - B }));
+      s.appendChild(svg('text', { x: X(v), y: H - B + 15, 'text-anchor': 'middle', text: num(v, v % 1 ? 1 : 0) }));
+    });
+    if (useDepth) ticks(minY, maxY, 7).forEach(function (v) {
+      s.appendChild(svg('line', { class: 'grid', x1: L, x2: W - R, y1: Y(v), y2: Y(v) }));
+      s.appendChild(svg('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', text: num(v) }));
+    });
+    else for (var i = 0; i <= 5; i++) {
+      var tv = minY + (maxY - minY) * i / 5;
+      s.appendChild(svg('text', { x: L - 4, y: Y(tv) + 4, 'text-anchor': 'end', text: fmtTime(tv).split(' ')[1] }));
+    }
+    s.appendChild(svg('line', { class: 'axis', x1: L, x2: L, y1: T, y2: H - B }));
+    s.appendChild(svg('text', { class: 'strong', x: W - R, y: H - 4, 'text-anchor': 'end', text: curve.mnem + ' (' + unit + ')' }));
+    s.appendChild(svg('text', { class: 'strong', x: 0, y: H - 4, text: useDepth ? 'depth (' + las.depthUnit + ') ↓' : 'time ↓' }));
+
+    var order = { skip: 0, low: 1, med: 2, high: 3 }, points = [];
+    data.slice().sort(function (a, b) { return order[a.cls] - order[b.cls]; }).forEach(function (d) { s.appendChild(shape(d.cls, X(d.v), Y(d.y))); });
+    lines.sort(function (a, b) { return a.v - b.v; }).forEach(function (l, i) {
+      var x = X(l.v), ly = 12 + i * 14, right = x > W * 0.55;
+      s.appendChild(svg('line', { class: l.medium ? 'ref medium' : 'ref', x1: x, x2: x, y1: ly - 2, y2: H - B }));
+      s.appendChild(svg('text', { x: right ? x - 4 : x + 4, y: ly, 'text-anchor': right ? 'end' : 'start', text: l.label }));
+    });
+    data.slice().sort(function (a, b) { return a.y - b.y || a.k - b.k; }).forEach(function (d) {
+      var level = d.skipped ? 'Not counted: ' + d.skipped : { low: 'Low', med: 'Medium', high: 'High' }[d.cls];
+      if (counter && !d.skipped) level = 'counter value';
+      points.push({ x: X(d.v), y: Y(d.y), tip: num(d.v, d.v % 1 ? 1 : 0) + ' ' + unit + ', ' + level + '\n' + fmtTime(las.t[d.k]) + (useDepth ? '\n' + depthText(d.y) : '') + (d.v > top ? '\n(off scale, drawn at the edge)' : '') });
+    });
+    box.appendChild(s);
+    explore(s, points, 'Chart of ' + channelName(c.key) + (useDepth ? ' against depth' : ' against time'));
+
+    var over = data.filter(function (d) { return d.cls === 'med' || d.cls === 'high'; });
+    var table = $('exceedTable');
+    if (!over.length) { table.appendChild(el('p', { class: 'muted small', text: 'No readings above threshold in this range.' })); return; }
+    var body = el('tbody');
+    over.slice(0, 300).forEach(function (d) {
+      body.appendChild(el('tr', null, el('td', { text: fmtTime(las.t[d.k]) }), el('td', { text: useDepth ? depthText(d.y) : '–' }), el('td', { text: num(d.v, d.v % 1 ? 1 : 0) + ' ' + unit }), el('td', { text: d.cls === 'high' ? 'High' : 'Medium' })));
+    });
+    table.appendChild(el('table', null, el('thead', null, el('tr', null, el('th', { text: 'Time' }), el('th', { text: 'Depth' }), el('th', { text: 'Value' }), el('th', { text: 'Level' }))), body));
+    if (over.length > 300) table.appendChild(el('p', { class: 'small muted', text: 'Showing 300 of ' + num(over.length) + ' readings.' }));
+  }
+
+  function drawCumulative(box, hit) {
+    var c = hit.c, sc = scaleFor(c), unit = unitFor(c);
+    $('cumNote').textContent = hit.owner + ': ' + critTitle(c) + '. Limit ' + limitText(c) + '.';
+    if (!c.hasData) { box.appendChild(el('p', { class: 'muted', text: 'No data in the selected range.' })); return; }
+    // time span of the rows inside the depth range
+    var first = -1, last = -1;
+    for (var k = 0; k < las.n; k++) if (C.inDepth(las, model.opts, k)) { if (first < 0) first = k; last = k; }
+    if (first < 0) return;
+    var t0 = las.t[first], t1 = Math.max(las.t[last] + las.medianStep, t0 + 1);
+    var pts = [[t0, 0]].concat(c.series, [[t1, c.used]]);
+    var W = Math.max(280, box.clientWidth), H = 320, L = 52, R = 14, T = 20, B = 36;
+    var top = Math.max(c.limit, c.used) * 1.12 / sc;
+    var X = function (t) { return L + (t - t0) / (t1 - t0) * (W - L - R); };
+    var Y = function (v) { return H - B - v / sc / top * (H - T - B); };
+    var s = svg('svg', { height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img' });
+    ticks(0, top, 5).filter(function (v) { return c.unit !== 'count' || v % 1 === 0; }).forEach(function (v) {
+      s.appendChild(svg('line', { class: v ? 'grid' : 'axis', x1: L, x2: W - R, y1: Y(v * sc), y2: Y(v * sc) }));
+      s.appendChild(svg('text', { x: L - 6, y: Y(v * sc) + 4, 'text-anchor': 'end', text: num(v, v % 1 ? 1 : 0) }));
+    });
+    var nx = Math.max(1, Math.min(4, Math.floor((W - L - R) / 140))); // end labels sit inside the axis, so ~140 px keeps neighbours apart
+    for (var i = 0; i <= nx; i++) {
+      var t = t0 + (t1 - t0) * i / nx;
+      s.appendChild(svg('text', { x: X(t), y: H - B + 16, 'text-anchor': i === 0 ? 'start' : i === nx ? 'end' : 'middle', text: fmtTime(t) }));
+    }
+    s.appendChild(svg('text', { class: 'strong', x: 0, y: 12, text: unit }));
+    s.appendChild(svg('line', { class: 'ref', x1: L, x2: W - R, y1: Y(c.limit), y2: Y(c.limit) }));
+    s.appendChild(svg('text', { x: L + 6, y: Y(c.limit) - 5, text: 'Limit ' + limitText(c) }));
+    if (c.mediumMark) {
+      s.appendChild(svg('line', { class: 'ref', x1: L, x2: W - R, y1: Y(c.mediumMark), y2: Y(c.mediumMark) }));
+      s.appendChild(svg('text', { x: L + 6, y: Y(c.mediumMark) - 5, text: 'Medium ' + num(c.mediumMark) }));
+    }
+    s.appendChild(svg('path', { class: 'line', d: pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('') }));
+    if (c.cross) {
+      var cx = X(c.cross.t), cy = Y(c.limit), right = cx > W * 0.6;
+      s.appendChild(svg('path', { class: 'high', d: 'M' + cx + ' ' + (cy - 7) + 'l7 7l-7 7l-7-7z' }));
+      s.appendChild(svg('text', { class: 'strong', x: right ? cx - 8 : cx + 8, y: cy + 18, 'text-anchor': right ? 'end' : 'start', text: 'Over limit ' + fmtTime(c.cross.t) }));
+    }
+    // evenly spaced read-out positions along time
+    var points = [], seg = 0, n = 240;
+    for (var j = 0; j <= n; j++) {
+      var at = t0 + (t1 - t0) * j / n;
+      while (seg < pts.length - 2 && pts[seg + 1][0] <= at) seg++;
+      var a = pts[seg], b = pts[seg + 1];
+      var v = b[0] > a[0] ? a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (at - a[0]) / (b[0] - a[0]))) : b[1];
+      points.push({ x: X(at), y: Y(v), tip: fmtTime(at) + '\nUsed ' + amount(c, v) + ' ' + unit + '\n' + (v > c.limit ? 'Over the limit' : amount(c, c.limit - v) + ' ' + unit + ' left') });
+    }
+    box.appendChild(s);
+    explore(s, points, 'Cumulative chart against time');
+  }
+
+  var resizeTimer = 0, lastWidth = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (model) renderCharts(); }, 150);
+  });
+})();
+</script>
+</body>
+</html>
